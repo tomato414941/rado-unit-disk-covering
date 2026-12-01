@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 /-!
 # Shared Core Definitions for Radó's Covering Problem on Congruent Unit Disks
 
-Core definitions (`unionClosedBalls`, `unionOpenBalls`, `UnitDiskCoveringRatio`,
+Core definitions (`unionClosedBalls`, `unionOpenBalls`, `intVec`, `UnitDiskCoveringRatio`,
 `radoUnitDiskConstant`) kept with identical minimal imports and declarations matching
 `Challenge.lean`.
 -/
@@ -28,6 +28,10 @@ def unionClosedBalls {d : ℕ} (X : Finset (EuclideanSpace ℝ (Fin d))) (r : �
 def unionOpenBalls {d : ℕ} (X : Finset (EuclideanSpace ℝ (Fin d))) (r : ℝ) :
     Set (EuclideanSpace ℝ (Fin d)) :=
   ⋃ c ∈ X, Metric.ball c r
+
+/-- Embed an integer lattice coordinate `z : Fin d → ℤ` into `EuclideanSpace ℝ (Fin d)`. -/
+noncomputable def intVec {d : ℕ} (z : Fin d → ℤ) : EuclideanSpace ℝ (Fin d) :=
+  (WithLp.equiv 2 (Fin d → ℝ)).symm (fun k => (z k : ℝ))
 
 /-- A real number `c` is a valid covering ratio for congruent unit disks in `ℝ²` if every finite
 collection of closed unit disks admits a pairwise-disjoint subcollection covering at least a

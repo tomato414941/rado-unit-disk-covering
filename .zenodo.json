@@ -1,6 +1,6 @@
 {
-  "title": "Improved Lower Bounds for Rado's Covering Problem on Unit Disks in R^2 and Unit Balls in R^3 (Lean 4)",
-  "description": "Machine-checked Lean 4.35.0 formalization of improved lower bounds for Rado's covering problem on congruent Euclidean unit balls in R^2 and R^3. In R^2, improves Richard Rado's 1949 Theorem 10 lower bound f(B^2) >= pi / (8 * sqrt(3)) (~0.226725) to pi / (8 * sqrt(3)) < 571 / 2500 = 0.2284 <= f(B^2) <= 1 / 4, resolving Open Problem 2 of Dall'Ara and Dumitrescu (arXiv:2604.17509v3, Section 7.2). In R^3, improves the classical Blichfeldt-FCC lower bound f(B^3) >= pi / (24 * sqrt(2)) (~0.092560) to pi / (24 * sqrt(2)) < 9661 / 100000 = 0.09661 <= 65267 * pi / (1500625 * sqrt(2)) (~0.096618) <= f(B^3) <= 1 / 8 using exact unit-quaternion B^4 averaging on SO(3), a shrunken FCC lattice D_3(35/9), and an exact 1D Tonelli + FTC Voronoi-shell bound with zero discretization error. Also proves the classical upper bound f(B^d) <= 1 / 2^d and arbitrary positive-radius / open-ball corollaries for all d >= 1, using only standard Lean axioms (propext, Quot.sound, Classical.choice). Developed with AI assistance under human supervision; no independent human peer review has been performed.",
+  "title": "Improved Lower Bounds and Universal Blichfeldt Non-Sharpness for Rado's Covering Problem on Unit Balls (Lean 4)",
+  "description": "Machine-checked Lean 4.35.0 formalization of thirty-one theorems on Rado's covering problem for congruent Euclidean unit balls across R^2, R^3, R^4, R^8, and general R^d. Proves universal strict non-sharpness of Blichfeldt's 1949 lattice bound for every dimension d >= 2 and every full-rank lattice L in R^d: vol(B^d) / (|det L| * (4 / l_1)^d) < f(B^d), via compact orthogonal-group O(d) Haar averaging, Householder transitivity on S^(d-1), a zero-trigonometry B^(d+1) cone-volume bound, and general-dimension Voronoi-shell homothety. Establishes explicit shrunken-lattice lower bounds strictly exceeding the classical optimal-lattice Blichfeldt bounds in four dimensions: in R^2, pi / (8 * sqrt(3)) < 571 / 2500 = 0.2284 <= f(B^2) <= 1 / 4 (resolving Open Problem 2 of Dall'Ara and Dumitrescu, arXiv:2604.17509v3, Section 7.2); in R^3, pi / (24 * sqrt(2)) < 9661 / 100000 <= 65267 * pi / (1500625 * sqrt(2)) <= f(B^3) <= 1 / 8 via exact quaternion B^4 averaging on SO(3) and shrunken FCC D_3(35/9); in R^4, pi^2 / 256 < 413 / 10000 = 0.0413 <= f(B^4) <= 1 / 16 (+7.12% over Blichfeldt-D_4 via shrunken Hurwitz D_4 at s = 39/10); and in R^8, pi^4 / 98304 < 126 / 100000 = 0.00126 <= f(B^8) <= 1 / 256 (+27.16% over Blichfeldt-E_8 via shrunken E_8 at s = 27/7). Also proves the classical upper bound f(B^d) <= 1 / 2^d and arbitrary positive-radius and open-ball corollaries for all d >= 1, using only standard Lean axioms (propext, Quot.sound, Classical.choice). Developed with AI assistance under human supervision; no independent human peer review has been performed.",
   "upload_type": "software",
   "license": "MIT",
   "creators": [
@@ -19,7 +19,10 @@
     "Blichfeldt principle",
     "hexagonal lattice",
     "FCC lattice",
-    "quaternion rotations"
+    "D4 lattice",
+    "E8 lattice",
+    "quaternion rotations",
+    "orthogonal group Haar measure"
   ],
   "related_identifiers": [
     {
@@ -39,6 +42,11 @@
     },
     {
       "identifier": "10.1112/plms/s2-51.3.232",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4007/annals.2017.185.3.7",
       "relation": "cites",
       "scheme": "doi"
     }

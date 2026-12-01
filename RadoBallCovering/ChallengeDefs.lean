@@ -5,10 +5,10 @@ public import RadoDiskCovering.ChallengeDefs
 /-!
 # Shared Core Definitions for Radó's Covering Problem on Congruent Unit Balls in `ℝ^d`
 
-Core definitions (`UnitBallCoveringRatio`, `radoUnitBallConstant`) kept with minimal imports
-(`RadoDiskCovering.ChallengeDefs`, which imports only `Mathlib.Analysis.InnerProductSpace.PiL2`
-and `Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls`) and declarations matching
-`Challenge.lean`.
+Core definitions (`RadoBallCovering.UnitBallCoveringRatio`, `RadoBallCovering.radoUnitBallConstant`,
+and `RadoLatticeCovering.unitBallVol`) kept with minimal imports (`RadoDiskCovering.ChallengeDefs`,
+which imports only `Mathlib.Analysis.InnerProductSpace.PiL2` and
+`Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls`) and declarations matching `Challenge.lean`.
 -/
 
 set_option autoImplicit false
@@ -34,3 +34,13 @@ noncomputable def radoUnitBallConstant (d : ℕ) : ℝ :=
   sSup {c : ℝ | UnitBallCoveringRatio d c}
 
 end RadoBallCovering
+
+namespace RadoLatticeCovering
+
+open MeasureTheory
+
+/-- The real-valued `m`-dimensional Lebesgue volume of the closed unit ball `B^m ⊂ ℝ^m`. -/
+noncomputable def unitBallVol (m : ℕ) : ℝ :=
+  (volume (Metric.closedBall (0 : EuclideanSpace ℝ (Fin m)) 1)).toReal
+
+end RadoLatticeCovering

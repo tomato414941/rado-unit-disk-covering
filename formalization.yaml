@@ -1,22 +1,26 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: Improved Lower Bounds for Rado's Covering Problem on Unit Disks in R^2 and Unit Balls in R^3
+  name: Improved Lower Bounds and Universal Blichfeldt Non-Sharpness for Rado's Covering Problem on Unit Balls
   description: >-
-    Standalone Lean 4.35.0 formalization establishing improved lower bounds for Rado's covering
-    problem on congruent Euclidean unit balls in R^2 and R^3, together with the classical upper
-    bound f(B^d) <= 1 / 2^d and scaling / open-ball corollaries for all d >= 1.
+    Standalone Lean 4.35.0 formalization establishing universal strict non-sharpness of
+    Blichfeldt's 1949 lattice bound for Rado's covering problem in every dimension d >= 2,
+    together with explicit shrunken-lattice lower bounds in R^2, R^3, R^4 (D_4), and R^8 (E_8),
+    the classical upper bound f(B^d) <= 1 / 2^d, and scaling and open-ball corollaries for all
+    d >= 1.
     In R^2, improves Richard Rado's 1949 Theorem 10 lower bound f(B^2) >= pi / (8 * sqrt(3))
     (~0.226725) to f(B^2) >= 571 / 2500 = 0.2284, resolving Open Problem 2 of Gian Maria Dall'Ara
-    and Adrian Dumitrescu (arXiv:2604.17509v3, Section 7.2), via a general-dimension Voronoi
-    homothety theorem, Blichfeldt lattice counting, finite conflict-graph edge deletion, and a
-    rotated shrunken hexagonal lattice of spacing 99 / 25 averaged over 10^6 discrete rotations
-    with 10^5 telescoping radial shells.
+    and Adrian Dumitrescu (arXiv:2604.17509v3, Section 7.2).
     In R^3, improves the classical Blichfeldt-FCC lower bound f(B^3) >= pi / (24 * sqrt(2))
     (~0.092560) to f(B^3) >= 65267 * pi / (1500625 * sqrt(2)) (~0.0966176) >= 9661 / 100000 =
-    0.09661 with zero rotational or radial discretization error, combining exact unit-quaternion
-    B^4 averaging on SO(3), a shrunken FCC lattice D_3(s) at s = 35 / 9, undirected conflict-edge
-    splitting, and an exact 1D Tonelli + FTC Voronoi-shell integral.
+    0.09661 with zero rotational or radial discretization error using exact unit-quaternion B^4
+    averaging on SO(3) and shrunken FCC D_3(35/9).
+    For all d >= 2 and every full-rank lattice L in R^d, proves vol(B^d) / (|det L| * (4 / l_1)^d)
+    < f(B^d) via compact O(d) Haar averaging, Householder transitivity on S^(d-1), a
+    zero-trigonometry B^(d+1) cone-volume bound, and closed-form Voronoi-shell integration.
+    Instantiating this engine on lower-triangular D_4 (s = 39/10, 24 kissing vectors) and E_8
+    (s = 27/7, 240 kissing vectors) proves pi^2 / 256 < 413 / 10000 <= f(B^4) <= 1 / 16 (+7.12%)
+    and pi^4 / 98304 < 126 / 100000 <= f(B^8) <= 1 / 256 (+27.16%).
   authors:
   - tomato414941
   license: MIT
@@ -28,6 +32,7 @@ classification:
   - math.CO
   msc2020:
   - 52C15
+  - 52C17
   - 52A10
   - 52C05
   - 28A75
@@ -60,6 +65,22 @@ sources:
     LeftToSolve, and GitHub issues, repositories, and code found zero hits for any improvement to
     the classical Blichfeldt-FCC bound f(B^3) >= pi/(24*sqrt(2)) or any Lean 4 formalization
     thereof; global novelty beyond searched indexed venues as of 2026-12-01 is not claimed.
+- title: >-
+    Universal strict non-sharpness of Blichfeldt's 1949 lattice bound for all d >= 2 and explicit
+    shrunken D_4 (413/10000) and E_8 (126/100000) bounds for Rado's covering problem
+  type: original-proof
+  relationship: other
+  note: >-
+    Constructive general-dimension proof combining left-invariant probability Haar measure on the
+    compact orthogonal group O(d), explicit Householder reflections proving transitivity on
+    S^(d-1), a zero-trigonometry Fubini bound on B^(d+1) spherical cones, closed-form Tonelli +
+    Voronoi-shell integration of order O((4 - s)^((d + 2) / 2)), lexicographic undirected edge
+    splitting on Z^d, Bernoulli density gain vs O(eps^(3/2)) collision loss for all d >= 2, and
+    lower-triangular structural kissing-set constructions for D_4 (24 roots at s = 39/10) and E_8
+    (240 roots at s = 27/7). Prior-art search on 2026-12-01 across arXiv, OpenAlex, Palomar
+    Registry, LeftToSolve, and GitHub issues, repositories, and code found zero hits for universal
+    non-sharpness of Blichfeldt's bound or shrunken-lattice improvements in R^4 and R^8; global
+    novelty beyond searched indexed venues as of 2026-12-01 is not claimed.
 - title: Some Covering Theorems (I)
   authors:
   - Richard Rado
@@ -71,6 +92,16 @@ sources:
     Published in Proc. London Math. Soc. (2) 51 (1949), pp. 232-264, Theorem 10. Establishes the
     classical planar lower bound f(B^2) >= pi / (8 * sqrt(3)) using Blichfeldt's principle on the
     hexagonal lattice of minimal spacing 4.
+- title: The sphere packing problem in dimension 8
+  authors:
+  - Maryna S. Viazovska
+  year: 2017
+  location: https://doi.org/10.4007/annals.2017.185.3.7
+  type: paper
+  relationship: background
+  note: >-
+    Published in Annals of Mathematics 185 (2017), pp. 991-1015. Proves optimality of the E_8
+    root lattice sphere packing in R^8, whose Blichfeldt covering bound is pi^4 / 98304.
 - title: "Rado's covering problem for cubes and balls: a survey"
   authors:
   - Gian Maria Dall'Ara
@@ -93,7 +124,8 @@ sources:
   relationship: background
   note: >-
     arXiv:2608.09744v2 (August 2026), citing Rado's 1949 bound pi / (8 * sqrt(3)) as the planar
-    state of the art and giving the combinatorial bound 2 / (3^d + 2^d) (2 / 35 at d = 3).
+    state of the art and giving the combinatorial bound 2 / (3^d + 2^d) (2 / 35 at d = 3,
+    2 / 97 at d = 4, and 2 / 6817 at d = 8).
 - title: Exponential improvements in Rado's covering problem
   authors:
   - Gian Maria Dall'Ara
@@ -104,7 +136,7 @@ sources:
   relationship: background
   note: >-
     arXiv:2609.25288v2 (September 2026), Theorem 1.1, giving exponential high-dimensional
-    improvements ((4 + 5 + 2*sqrt(3))^-1 at d = 2 and (8 + (5 + 2*sqrt(3))^(3/2))^-1 at d = 3).
+    improvements ((2^d + (5 + 2*sqrt(3))^(d/2))^-1 for m = 2).
 related_formalizations:
 - id: https://github.com/tomato414941/truth-mines/tree/381820e8d40190f34695b818655e2ca72e332c8c/TruthMines/RadoDiskCovering
   relationship: adapts
@@ -116,15 +148,24 @@ related_formalizations:
   note: >-
     Initial 3D and general-d Lean 4 formalization in the truth-mines repository (commit
     62e0c33b9e1c6a1bb46ab4f566c9cc789fd80652) packaged in v2.0.0 of this repository.
+- id: https://github.com/tomato414941/truth-mines/tree/5ea215c1259511907a4669fc0f9955ed8c2758b1/TruthMines/RadoLatticeCovering
+  relationship: adapts
+  note: >-
+    Universal Blichfeldt non-sharpness and 4D D_4 / 8D E_8 Lean 4 formalization in the
+    truth-mines repository (commit 5ea215c1259511907a4669fc0f9955ed8c2758b1) packaged in v3.0.0
+    of this repository.
 status:
   scope: >-
-    Complete sorry-free Lean 4.35.0 formalization of all nineteen compared theorems in
+    Complete sorry-free Lean 4.35.0 formalization of all thirty-one compared theorems in
     Challenge.lean using only standard axioms [propext, Classical.choice, Quot.sound]. Proves
     pi / (8 * sqrt(3)) < 571 / 2500 <= f(B^2) <= 1 / 4 in R^2,
     pi / (24 * sqrt(2)) < 9661 / 100000 <= 65267 * pi / (1500625 * sqrt(2)) <= f(B^3) <= 1 / 8 in
-    R^3, the general-dimension upper bound f(B^d) <= 1 / 2^d for all d >= 1, and arbitrary
-    positive-radius and open-ball corollaries in R^2 and general R^d. Does not settle f(B^2) = 1/4,
-    f(B^3) < 1/8, or improving the classical Hurwitz D_4 bound pi^2 / 256 in R^4.
+    R^3, universal strict non-sharpness vol(B^d) / (|det L| * (4 / l_1)^d) < f(B^d) for all
+    d >= 2 and every full-rank lattice L in R^d, pi^2 / 256 < 413 / 10000 <= f(B^4) <= 1 / 16 in
+    R^4, pi^4 / 98304 < 126 / 100000 <= f(B^8) <= 1 / 256 in R^8, the general-dimension upper
+    bound f(B^d) <= 1 / 2^d for all d >= 1, and arbitrary positive-radius and open-ball
+    corollaries in R^2 and general R^d. Does not settle f(B^2) = 1 / 4, f(B^3) < 1 / 8,
+    f(B^4) < 1 / 16, or explicit instantiation on the 24D Leech lattice.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -147,22 +188,24 @@ fidelity:
     Euclidean balls are formalized as Metric.closedBall and Metric.ball in EuclideanSpace R (Fin d)
     equipped with Mathlib's Lebesgue measure (MeasureTheory.volume), with covering ratios stated in
     ENNReal via ENNReal.ofReal c * volume (unionClosedBalls X 1) <= volume (unionClosedBalls Y 1)
-    and f(B^2) / f(B^d) defined via sSup. Equivalence with arbitrary positive radius r > 0 and
-    open-ball formulations is proved explicitly for both R^2 and general R^d (d >= 1) and included
-    in Challenge.lean.
+    and f(B^2) / f(B^d) defined via sSup. Full-rank lattices are formalized as continuous linear
+    equivalences L : EuclideanSpace R (Fin d) ≃L[R] EuclideanSpace R (Fin d) acting on integer
+    vectors intVec z. Equivalence with arbitrary positive radius r > 0 and open-ball formulations
+    is proved explicitly for both R^2 and general R^d (d >= 1) and included in Challenge.lean.
 review:
   status: agent-reviewed
   reviewers:
   - Independent cross-vendor automated proof and statement-alignment audit (2D v1.0.0)
-  - Automated Lean 4.35.0 build, axiom, and Palomar Comparator verification (2D and 3D v2.0.0)
+  - Automated Lean 4.35.0 build, axiom, and Palomar Comparator verification (2D, 3D, universal, 4D D_4, and 8D E_8 through v3.0.0)
   notes: >-
     No independent human mathematical peer review has been performed; tomato414941 supervised the
-    workflow as responsible author and maintainer. All nineteen compared theorems are verified by
+    workflow as responsible author and maintainer. All thirty-one compared theorems are verified by
     Lean 4.35.0 and Palomar Comparator.
 alignment:
   namespaces:
   - RadoDiskCovering
   - RadoBallCovering
+  - RadoLatticeCovering
   statements:
   - source: Improved 2D lower bound f(B^2) >= 571 / 2500 (Dall'Ara and Dumitrescu arXiv:2604.17509v3, Open Problem 2)
     lean: RadoDiskCovering.unitDiskCoveringRatio_571_2500
@@ -281,4 +324,79 @@ alignment:
     status: proved
     note: >-
       Every valid unit-ball covering ratio in R^d (d >= 1) holds for congruent open balls of every r > 0.
+  - source: Universal strict non-sharpness of Blichfeldt's 1949 lattice bound (witness form, all d >= 2 and all lattices L)
+    lean: RadoLatticeCovering.exists_unitBallCoveringRatio_gt_blichfeldt
+    module: Challenge
+    status: proved
+    note: >-
+      For every d >= 2 and every full-rank lattice L with minimal nonzero length >= l_1 > 0,
+      constructs a valid covering ratio strictly exceeding vol(B^d) / (|det L| * (4 / l_1)^d).
+  - source: Universal strict non-sharpness vol(B^d) / (|det L| * (4 / l_1)^d) < f(B^d) for all d >= 2 and all lattices L
+    lean: RadoLatticeCovering.radoUnitBallConstant_gt_blichfeldt
+    module: Challenge
+    status: proved
+    note: >-
+      No Blichfeldt lattice lower bound is sharp in any dimension d >= 2.
+  - source: Explicit 4D D_4 lower bound UnitBallCoveringRatio 4 (413 / 10000)
+    lean: RadoLatticeCovering.unitBallCoveringRatio_4_413_10000
+    module: Challenge
+    status: proved
+    note: >-
+      Instantiates the general-dimension shrunken-lattice engine on the Hurwitz D_4 lattice at
+      s = 39 / 10 (24 kissing vectors, covolume s^4 / 2), giving 0.0413 (+7.12% over Blichfeldt-D_4).
+  - source: Strict rational separation pi^2 / 256 < 413 / 10000 in R^4
+    lean: RadoLatticeCovering.d4_bound_lt_413_10000
+    module: Challenge
+    status: proved
+    note: >-
+      Direct formal comparison using pi < 3.1416.
+  - source: Explicit rational lower bound 413 / 10000 <= f(B^4)
+    lean: RadoLatticeCovering.le_radoUnitBallConstant_4_413_10000
+    module: Challenge
+    status: proved
+    note: >-
+      Follows from unitBallCoveringRatio_4_413_10000 and le_radoUnitBallConstant.
+  - source: Strict improvement pi^2 / 256 < f(B^4) over Blichfeldt-D_4 in R^4
+    lean: RadoLatticeCovering.rado_4d_beats_d4
+    module: Challenge
+    status: proved
+    note: >-
+      Combines d4_bound_lt_413_10000 and le_radoUnitBallConstant_4_413_10000.
+  - source: Classical 4D upper bound f(B^4) <= 1 / 16
+    lean: RadoLatticeCovering.radoUnitBallConstant_4_le_sixteenth
+    module: Challenge
+    status: proved
+    note: >-
+      Specialization of radoUnitBallConstant_le_inv_two_pow at d = 4.
+  - source: Explicit 8D E_8 lower bound UnitBallCoveringRatio 8 (126 / 100000)
+    lean: RadoLatticeCovering.unitBallCoveringRatio_8_126_100000
+    module: Challenge
+    status: proved
+    note: >-
+      Instantiates the general-dimension shrunken-lattice engine on the E_8 root lattice at
+      s = 27 / 7 (240 kissing vectors, covolume s^8 / 16), giving 0.00126 (+27.16% over Blichfeldt-E_8).
+  - source: Strict rational separation pi^4 / 98304 < 126 / 100000 in R^8
+    lean: RadoLatticeCovering.e8_bound_lt_126_100000
+    module: Challenge
+    status: proved
+    note: >-
+      Direct formal comparison using pi < 3.1416.
+  - source: Explicit rational lower bound 126 / 100000 <= f(B^8)
+    lean: RadoLatticeCovering.le_radoUnitBallConstant_8_126_100000
+    module: Challenge
+    status: proved
+    note: >-
+      Follows from unitBallCoveringRatio_8_126_100000 and le_radoUnitBallConstant.
+  - source: Strict improvement pi^4 / 98304 < f(B^8) over Blichfeldt-E_8 in R^8
+    lean: RadoLatticeCovering.rado_8d_beats_e8
+    module: Challenge
+    status: proved
+    note: >-
+      Combines e8_bound_lt_126_100000 and le_radoUnitBallConstant_8_126_100000.
+  - source: Classical 8D upper bound f(B^8) <= 1 / 256
+    lean: RadoLatticeCovering.radoUnitBallConstant_8_le_inv_256
+    module: Challenge
+    status: proved
+    note: >-
+      Specialization of radoUnitBallConstant_le_inv_two_pow at d = 8.
 acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator).

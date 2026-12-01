@@ -20,7 +20,19 @@
     "RadoBallCovering.radoUnitBallConstant_3_le_eighth",
     "RadoBallCovering.radoUnitBallConstant_le_inv_two_pow",
     "RadoBallCovering.unitBallCoveringRatio_closedBalls_of_pos",
-    "RadoBallCovering.unitBallCoveringRatio_openBalls_of_pos"
+    "RadoBallCovering.unitBallCoveringRatio_openBalls_of_pos",
+    "RadoLatticeCovering.exists_unitBallCoveringRatio_gt_blichfeldt",
+    "RadoLatticeCovering.radoUnitBallConstant_gt_blichfeldt",
+    "RadoLatticeCovering.unitBallCoveringRatio_4_413_10000",
+    "RadoLatticeCovering.d4_bound_lt_413_10000",
+    "RadoLatticeCovering.le_radoUnitBallConstant_4_413_10000",
+    "RadoLatticeCovering.rado_4d_beats_d4",
+    "RadoLatticeCovering.radoUnitBallConstant_4_le_sixteenth",
+    "RadoLatticeCovering.unitBallCoveringRatio_8_126_100000",
+    "RadoLatticeCovering.e8_bound_lt_126_100000",
+    "RadoLatticeCovering.le_radoUnitBallConstant_8_126_100000",
+    "RadoLatticeCovering.rado_8d_beats_e8",
+    "RadoLatticeCovering.radoUnitBallConstant_8_le_inv_256"
   ],
   "definition_names": [],
   "permitted_axioms": [

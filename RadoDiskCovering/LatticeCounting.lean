@@ -39,10 +39,6 @@ def closedUnitCube (d : ℕ) : Set (EuclideanSpace ℝ (Fin d)) :=
 def openUnitCube (d : ℕ) : Set (EuclideanSpace ℝ (Fin d)) :=
   {x | ∀ k : Fin d, 0 < x k ∧ x k < 1}
 
-/-- Embed an integer lattice coordinate `z : Fin d → ℤ` into `EuclideanSpace ℝ (Fin d)`. -/
-noncomputable def intVec {d : ℕ} (z : Fin d → ℤ) : EuclideanSpace ℝ (Fin d) :=
-  (WithLp.equiv 2 (Fin d → ℝ)).symm (fun k => (z k : ℝ))
-
 @[simp]
 theorem intVec_apply {d : ℕ} (z : Fin d → ℤ) (k : Fin d) :
     intVec z k = (z k : ℝ) := rfl

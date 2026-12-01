@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 /-!
-# Radó's Covering Problem for Congruent Unit Disks in `ℝ²` and Unit Balls in `ℝ³` / `ℝ^d`
+# Radó's Covering Problem for Congruent Unit Balls in `ℝ²`, `ℝ³`, `ℝ⁴`, `ℝ⁸`, and General `ℝ^d`
 
 For any finite collection `{B̄(c, 1) : c ∈ X}` of congruent closed unit balls in `ℝ^d`,
 `UnitBallCoveringRatio d c` (and its planar specialization `UnitDiskCoveringRatio c` in `ℝ²`)
@@ -17,10 +17,13 @@ In `ℝ²`, Richard Rado (1949, Theorem 10) proved `f(B²) ≥ π / (8 √3) ≈
 lower bound is Open Problem 2 of Gian Maria Dall'Ara and Adrian Dumitrescu (*Rado's covering
 problem for cubes and balls: a survey*, `arXiv:2604.17509v3`, Section 7.2).
 
-In `ℝ³`, the classical Blichfeldt lower bound on the face-centered cubic (FCC / `D₃`) lattice of
-minimal spacing `4` (covolume `32 √2`) is `f(B³) ≥ π / (24 √2) ≈ 0.092560`.
+In general `ℝ^d` (`d ≥ 2`), rescaling any full-rank lattice `L` (minimal nonzero vector length
+`l₁ > 0`, covolume `|det L|`) to minimal spacing `4` and averaging over translates via Blichfeldt's
+principle gives `f(B^d) ≥ vol(B^d) / (|det L| * (4 / l₁)^d)`. In particular, the optimal lattice
+packings `D₃` (FCC, `d = 3`), `D₄` (Hurwitz, `d = 4`), and `E₈` (`d = 8`) yield the classical lower
+bounds `π / (24 √2) ≈ 0.092560`, `π² / 256 ≈ 0.038553`, and `π⁴ / 98304 ≈ 0.0009909`.
 
-This challenge states nineteen theorems across two namespaces:
+This challenge states thirty-one theorems across three namespaces:
 
 ### Planar unit disks (`RadoDiskCovering`, unchanged from v1.0.0)
 1. `unitDiskCoveringRatio_571_2500`: `UnitDiskCoveringRatio (571 / 2500)` (`0.2284`).
@@ -31,7 +34,7 @@ This challenge states nineteen theorems across two namespaces:
 6. `unitDiskCoveringRatio_closedBalls_of_pos`: scaling invariance to closed disks of any radius `r > 0`.
 7. `unitDiskCoveringRatio_openBalls_of_pos`: open-disk corollary for any radius `r > 0`.
 
-### 3D and general-`d` unit balls (`RadoBallCovering`, added in v2.0.0)
+### 3D and general-`d` unit balls (`RadoBallCovering`, unchanged from v2.0.0)
 8. `unitBallCoveringRatio_3_symbolic`: `UnitBallCoveringRatio 3 (65267 * Real.pi / (1500625 * Real.sqrt 2))`.
 9. `fcc_bound_lt_symbolic`: `Real.pi / (24 * Real.sqrt 2) < 65267 * Real.pi / (1500625 * Real.sqrt 2)`.
 10. `le_radoUnitBallConstant_3_symbolic`: `65267 * Real.pi / (1500625 * Real.sqrt 2) ≤ radoUnitBallConstant 3`.
@@ -44,6 +47,20 @@ This challenge states nineteen theorems across two namespaces:
 17. `radoUnitBallConstant_le_inv_two_pow`: `radoUnitBallConstant d ≤ 1 / (2 : ℝ) ^ d` for all `d ≥ 1`.
 18. `unitBallCoveringRatio_closedBalls_of_pos`: scaling invariance to closed balls of any radius `r > 0` in `ℝ^d`.
 19. `unitBallCoveringRatio_openBalls_of_pos`: open-ball corollary for any radius `r > 0` in `ℝ^d` (`d ≥ 1`).
+
+### Universal Blichfeldt non-sharpness, 4D `D₄`, and 8D `E₈` (`RadoLatticeCovering`, added in v3.0.0)
+20. `exists_unitBallCoveringRatio_gt_blichfeldt`: for all `d ≥ 2` and every full-rank lattice `L ⊂ ℝ^d`, there exists a valid covering ratio strictly exceeding Blichfeldt's bound `vol(B^d) / (|det L| * (4 / l₁)^d)`.
+21. `radoUnitBallConstant_gt_blichfeldt`: `vol(B^d) / (|det L| * (4 / l₁)^d) < radoUnitBallConstant d` for all `d ≥ 2` and every full-rank lattice `L ⊂ ℝ^d`.
+22. `unitBallCoveringRatio_4_413_10000`: `UnitBallCoveringRatio 4 (413 / 10000)` (`0.0413`).
+23. `d4_bound_lt_413_10000`: `Real.pi ^ 2 / 256 < (413 / 10000 : ℝ)`.
+24. `le_radoUnitBallConstant_4_413_10000`: `(413 / 10000 : ℝ) ≤ radoUnitBallConstant 4`.
+25. `rado_4d_beats_d4`: `Real.pi ^ 2 / 256 < radoUnitBallConstant 4`.
+26. `radoUnitBallConstant_4_le_sixteenth`: `radoUnitBallConstant 4 ≤ 1 / 16`.
+27. `unitBallCoveringRatio_8_126_100000`: `UnitBallCoveringRatio 8 (126 / 100000)` (`0.00126`).
+28. `e8_bound_lt_126_100000`: `Real.pi ^ 4 / 98304 < (126 / 100000 : ℝ)`.
+29. `le_radoUnitBallConstant_8_126_100000`: `(126 / 100000 : ℝ) ≤ radoUnitBallConstant 8`.
+30. `rado_8d_beats_e8`: `Real.pi ^ 4 / 98304 < radoUnitBallConstant 8`.
+31. `radoUnitBallConstant_8_le_inv_256`: `radoUnitBallConstant 8 ≤ 1 / 256`.
 -/
 
 set_option autoImplicit false
@@ -63,6 +80,10 @@ def unionClosedBalls {d : ℕ} (X : Finset (EuclideanSpace ℝ (Fin d))) (r : �
 def unionOpenBalls {d : ℕ} (X : Finset (EuclideanSpace ℝ (Fin d))) (r : ℝ) :
     Set (EuclideanSpace ℝ (Fin d)) :=
   ⋃ c ∈ X, Metric.ball c r
+
+/-- Embed an integer lattice coordinate `z : Fin d → ℤ` into `EuclideanSpace ℝ (Fin d)`. -/
+noncomputable def intVec {d : ℕ} (z : Fin d → ℤ) : EuclideanSpace ℝ (Fin d) :=
+  (WithLp.equiv 2 (Fin d → ℝ)).symm (fun k => (z k : ℝ))
 
 /-- A real number `c` is a valid covering ratio for congruent unit disks in `ℝ²` if every finite
 collection of closed unit disks admits a pairwise-disjoint subcollection covering at least a
@@ -219,3 +240,87 @@ theorem unitBallCoveringRatio_openBalls_of_pos {d : ℕ} [NeZero d] {c r : ℝ} 
   sorry
 
 end RadoBallCovering
+
+namespace RadoLatticeCovering
+
+open MeasureTheory
+open RadoDiskCovering (intVec)
+open RadoBallCovering (UnitBallCoveringRatio radoUnitBallConstant)
+
+/-- The real-valued `m`-dimensional Lebesgue volume of the closed unit ball `B^m ⊂ ℝ^m`. -/
+noncomputable def unitBallVol (m : ℕ) : ℝ :=
+  (volume (Metric.closedBall (0 : EuclideanSpace ℝ (Fin m)) 1)).toReal
+
+/-- **Universal Non-Sharpness of Blichfeldt's 1949 Bound (Explicit Witness Form)**:
+in every dimension `d ≥ 2`, for every full-rank lattice `L` in `ℝ^d` with minimal nonzero vector
+length `≥ l₁ > 0`, there exists an explicit covering ratio strictly exceeding Blichfeldt's bound
+`vol(B^d) / (|det L| * (4 / l₁)^d)`. -/
+theorem exists_unitBallCoveringRatio_gt_blichfeldt {d : ℕ} (hd : 2 ≤ d)
+    (L : EuclideanSpace ℝ (Fin d) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+    {l₁ : ℝ} (hl₁ : 0 < l₁)
+    (hmin : ∀ z : Fin d → ℤ, z ≠ 0 → l₁ ≤ ‖L (intVec z)‖) :
+    ∃ c : ℝ,
+      unitBallVol d /
+          (|LinearMap.det (L : EuclideanSpace ℝ (Fin d) →ₗ[ℝ] EuclideanSpace ℝ (Fin d))| *
+            (4 / l₁) ^ d) < c ∧
+        UnitBallCoveringRatio d c := by
+  sorry
+
+/-- **Universal Non-Sharpness of Blichfeldt's 1949 Bound**:
+in every dimension `d ≥ 2`, Radó's covering constant `f(B^d)` strictly exceeds the classical
+Blichfeldt lattice bound `vol(B^d) / (|det L| * (4 / l₁)^d)` of EVERY full-rank lattice `L` in
+`ℝ^d`. -/
+theorem radoUnitBallConstant_gt_blichfeldt {d : ℕ} (hd : 2 ≤ d)
+    (L : EuclideanSpace ℝ (Fin d) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+    {l₁ : ℝ} (hl₁ : 0 < l₁)
+    (hmin : ∀ z : Fin d → ℤ, z ≠ 0 → l₁ ≤ ‖L (intVec z)‖) :
+    unitBallVol d /
+        (|LinearMap.det (L : EuclideanSpace ℝ (Fin d) →ₗ[ℝ] EuclideanSpace ℝ (Fin d))| *
+          (4 / l₁) ^ d) < radoUnitBallConstant d := by
+  sorry
+
+/-- **Explicit 4D `D₄` Record (`413 / 10000 = 0.0413`, `+7.12%` over Blichfeldt–`D₄`)**:
+every finite collection of closed unit balls in `ℝ⁴` contains a pairwise-disjoint subcollection
+covering at least `413 / 10000` of the total union volume. -/
+theorem unitBallCoveringRatio_4_413_10000 : UnitBallCoveringRatio 4 (413 / 10000) := by
+  sorry
+
+/-- Explicit rational separation in `ℝ⁴`: `π² / 256 < 413 / 10000`. -/
+theorem d4_bound_lt_413_10000 : Real.pi ^ 2 / 256 < (413 / 10000 : ℝ) := by
+  sorry
+
+/-- Lower bound on `f(B⁴)`: `413 / 10000 ≤ radoUnitBallConstant 4`. -/
+theorem le_radoUnitBallConstant_4_413_10000 : (413 / 10000 : ℝ) ≤ radoUnitBallConstant 4 := by
+  sorry
+
+/-- **Breaking Blichfeldt–`D₄` in `ℝ⁴`**: `π² / 256 < radoUnitBallConstant 4`. -/
+theorem rado_4d_beats_d4 : Real.pi ^ 2 / 256 < radoUnitBallConstant 4 := by
+  sorry
+
+/-- Classical upper bound at `d = 4`: `f(B⁴) ≤ 1 / 16`. -/
+theorem radoUnitBallConstant_4_le_sixteenth : radoUnitBallConstant 4 ≤ 1 / 16 := by
+  sorry
+
+/-- **Explicit 8D `E₈` Record (`126 / 100000 = 0.00126`, `+27.16%` over Blichfeldt–`E₈`)**:
+every finite collection of closed unit balls in `ℝ⁸` contains a pairwise-disjoint subcollection
+covering at least `126 / 100000` of the total union volume. -/
+theorem unitBallCoveringRatio_8_126_100000 : UnitBallCoveringRatio 8 (126 / 100000) := by
+  sorry
+
+/-- Explicit rational separation in `ℝ⁸`: `π⁴ / 98304 < 126 / 100000`. -/
+theorem e8_bound_lt_126_100000 : Real.pi ^ 4 / 98304 < (126 / 100000 : ℝ) := by
+  sorry
+
+/-- Lower bound on `f(B⁸)`: `126 / 100000 ≤ radoUnitBallConstant 8`. -/
+theorem le_radoUnitBallConstant_8_126_100000 : (126 / 100000 : ℝ) ≤ radoUnitBallConstant 8 := by
+  sorry
+
+/-- **Breaking Blichfeldt–`E₈` in `ℝ⁸`**: `π⁴ / 98304 < radoUnitBallConstant 8`. -/
+theorem rado_8d_beats_e8 : Real.pi ^ 4 / 98304 < radoUnitBallConstant 8 := by
+  sorry
+
+/-- Classical upper bound at `d = 8`: `f(B⁸) ≤ 1 / 256`. -/
+theorem radoUnitBallConstant_8_le_inv_256 : radoUnitBallConstant 8 ≤ 1 / 256 := by
+  sorry
+
+end RadoLatticeCovering
