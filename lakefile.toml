@@ -1,5 +1,5 @@
 name = "rado_unit_disk_covering"
-version = "0.1.0"
+version = "2.0.0"
 defaultTargets = ["Challenge", "Solution"]
 
 [leanOptions]
@@ -18,6 +18,9 @@ roots = ["Challenge"]
 
 [[lean_lib]]
 name = "RadoDiskCovering"
+
+[[lean_lib]]
+name = "RadoBallCovering"
 
 [[lean_lib]]
 name = "Solution"

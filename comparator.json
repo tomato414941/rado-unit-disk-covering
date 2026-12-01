@@ -8,7 +8,19 @@
     "RadoDiskCovering.rado_unit_disks_beats_1949",
     "RadoDiskCovering.radoUnitDiskConstant_le_quarter",
     "RadoDiskCovering.unitDiskCoveringRatio_closedBalls_of_pos",
-    "RadoDiskCovering.unitDiskCoveringRatio_openBalls_of_pos"
+    "RadoDiskCovering.unitDiskCoveringRatio_openBalls_of_pos",
+    "RadoBallCovering.unitBallCoveringRatio_3_symbolic",
+    "RadoBallCovering.fcc_bound_lt_symbolic",
+    "RadoBallCovering.le_radoUnitBallConstant_3_symbolic",
+    "RadoBallCovering.rat_9661_100000_le_symbolic",
+    "RadoBallCovering.unitBallCoveringRatio_3_9661_100000",
+    "RadoBallCovering.fcc_bound_lt_9661_100000",
+    "RadoBallCovering.le_radoUnitBallConstant_3_9661_100000",
+    "RadoBallCovering.rado_3d_beats_fcc",
+    "RadoBallCovering.radoUnitBallConstant_3_le_eighth",
+    "RadoBallCovering.radoUnitBallConstant_le_inv_two_pow",
+    "RadoBallCovering.unitBallCoveringRatio_closedBalls_of_pos",
+    "RadoBallCovering.unitBallCoveringRatio_openBalls_of_pos"
   ],
   "definition_names": [],
   "permitted_axioms": [

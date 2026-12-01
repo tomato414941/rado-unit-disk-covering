@@ -1,6 +1,6 @@
 {
-  "title": "Improving Rado's 1949 Unit-Disk Covering Bound to 571/2500 (Lean 4)",
-  "description": "Machine-checked Lean 4.35.0 formalization improving Richard Rado's 1949 Theorem 10 lower bound f(B^2) >= pi / (8 * sqrt(3)) (~0.226725) for congruent unit disks in R^2 to pi / (8 * sqrt(3)) < 571 / 2500 = 0.2284 <= f(B^2) <= 1 / 4, resolving Open Problem 2 of Dall'Ara and Dumitrescu (arXiv:2604.17509v3, Section 7.2), together with arbitrary positive-radius and open-disk corollaries, using only standard Lean axioms (propext, Quot.sound, Classical.choice). Developed with AI assistance under human supervision and audited by an independent cross-vendor automated review; no independent human peer review has been performed.",
+  "title": "Improved Lower Bounds for Rado's Covering Problem on Unit Disks in R^2 and Unit Balls in R^3 (Lean 4)",
+  "description": "Machine-checked Lean 4.35.0 formalization of improved lower bounds for Rado's covering problem on congruent Euclidean unit balls in R^2 and R^3. In R^2, improves Richard Rado's 1949 Theorem 10 lower bound f(B^2) >= pi / (8 * sqrt(3)) (~0.226725) to pi / (8 * sqrt(3)) < 571 / 2500 = 0.2284 <= f(B^2) <= 1 / 4, resolving Open Problem 2 of Dall'Ara and Dumitrescu (arXiv:2604.17509v3, Section 7.2). In R^3, improves the classical Blichfeldt-FCC lower bound f(B^3) >= pi / (24 * sqrt(2)) (~0.092560) to pi / (24 * sqrt(2)) < 9661 / 100000 = 0.09661 <= 65267 * pi / (1500625 * sqrt(2)) (~0.096618) <= f(B^3) <= 1 / 8 using exact unit-quaternion B^4 averaging on SO(3), a shrunken FCC lattice D_3(35/9), and an exact 1D Tonelli + FTC Voronoi-shell bound with zero discretization error. Also proves the classical upper bound f(B^d) <= 1 / 2^d and arbitrary positive-radius / open-ball corollaries for all d >= 1, using only standard Lean axioms (propext, Quot.sound, Classical.choice). Developed with AI assistance under human supervision; no independent human peer review has been performed.",
   "upload_type": "software",
   "license": "MIT",
   "creators": [
@@ -13,10 +13,13 @@
     "formal verification",
     "Rado covering problem",
     "unit disks",
+    "unit balls",
     "discrete geometry",
     "Voronoi cells",
     "Blichfeldt principle",
-    "hexagonal lattice"
+    "hexagonal lattice",
+    "FCC lattice",
+    "quaternion rotations"
   ],
   "related_identifiers": [
     {
@@ -26,6 +29,11 @@
     },
     {
       "identifier": "https://arxiv.org/abs/2608.09744",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2609.25288",
       "relation": "cites",
       "scheme": "url"
     },

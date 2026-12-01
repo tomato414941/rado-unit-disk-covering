@@ -1,19 +1,22 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: Improving Rado's 1949 Unit-Disk Covering Bound to 571/2500
+  name: Improved Lower Bounds for Rado's Covering Problem on Unit Disks in R^2 and Unit Balls in R^3
   description: >-
-    Standalone Lean 4.35.0 formalization improving Richard Rado's 1949 Theorem 10 lower bound
-    f(B^2) >= pi / (8 * sqrt(3)) (~0.226725) for congruent unit disks in R^2 to
-    f(B^2) >= 571 / 2500 = 0.2284, resolving Open Problem 2 of Gian Maria Dall'Ara and Adrian
-    Dumitrescu (arXiv:2604.17509v3, Section 7.2). The seven compared theorems in Challenge.lean
-    prove UnitDiskCoveringRatio (571 / 2500), the strict inequality pi / (8 * sqrt(3)) < 571 / 2500,
-    571 / 2500 <= radoUnitDiskConstant, pi / (8 * sqrt(3)) < radoUnitDiskConstant, the classical
-    upper bound radoUnitDiskConstant <= 1 / 4, scaling invariance to congruent closed disks of any
-    positive radius r > 0, and the open-disk corollary for any r > 0. The proof combines a
-    general-dimension Voronoi homothety theorem in R^d, a general-dimension Blichfeldt sum-lintegral
-    identity, finite conflict-graph edge deletion, and a rotated shrunken hexagonal lattice of
-    spacing 99 / 25 averaged over 10^6 discrete rotations with 10^5 telescoping radial shells.
+    Standalone Lean 4.35.0 formalization establishing improved lower bounds for Rado's covering
+    problem on congruent Euclidean unit balls in R^2 and R^3, together with the classical upper
+    bound f(B^d) <= 1 / 2^d and scaling / open-ball corollaries for all d >= 1.
+    In R^2, improves Richard Rado's 1949 Theorem 10 lower bound f(B^2) >= pi / (8 * sqrt(3))
+    (~0.226725) to f(B^2) >= 571 / 2500 = 0.2284, resolving Open Problem 2 of Gian Maria Dall'Ara
+    and Adrian Dumitrescu (arXiv:2604.17509v3, Section 7.2), via a general-dimension Voronoi
+    homothety theorem, Blichfeldt lattice counting, finite conflict-graph edge deletion, and a
+    rotated shrunken hexagonal lattice of spacing 99 / 25 averaged over 10^6 discrete rotations
+    with 10^5 telescoping radial shells.
+    In R^3, improves the classical Blichfeldt-FCC lower bound f(B^3) >= pi / (24 * sqrt(2))
+    (~0.092560) to f(B^3) >= 65267 * pi / (1500625 * sqrt(2)) (~0.0966176) >= 9661 / 100000 =
+    0.09661 with zero rotational or radial discretization error, combining exact unit-quaternion
+    B^4 averaging on SO(3), a shrunken FCC lattice D_3(s) at s = 35 / 9, undirected conflict-edge
+    splitting, and an exact 1D Tonelli + FTC Voronoi-shell integral.
   authors:
   - tomato414941
   license: MIT
@@ -43,6 +46,20 @@ sources:
     and GitHub issues, repositories, and code found zero hits for any improvement to Rado's 1949
     bound f(B^2) >= pi/(8*sqrt(3)) or any Lean 4 formalization thereof; global novelty beyond
     searched indexed venues as of 2026-12-01 is not claimed.
+- title: >-
+    Zero-discretization-error shrunken FCC lattice and exact quaternion B^4 averaging lower bound
+    f(B^3) >= 65267*pi/(1500625*sqrt(2)) > 9661/100000 > pi/(24*sqrt(2)) for Rado's 3D unit-ball
+    covering problem
+  type: original-proof
+  relationship: other
+  note: >-
+    Constructive proof combining exact unit-quaternion B^4 spherical-cap averaging on SO(3), the
+    shrunken FCC lattice D_3(s) at s = 35 / 9, lexicographic undirected conflict-edge splitting,
+    and an exact 1D Tonelli + FTC Voronoi-shell penalty bound reusing ConflictGraph, VoronoiShell,
+    and LatticeCounting. Prior-art search on 2026-12-01 across arXiv, OpenAlex, Palomar Registry,
+    LeftToSolve, and GitHub issues, repositories, and code found zero hits for any improvement to
+    the classical Blichfeldt-FCC bound f(B^3) >= pi/(24*sqrt(2)) or any Lean 4 formalization
+    thereof; global novelty beyond searched indexed venues as of 2026-12-01 is not claimed.
 - title: Some Covering Theorems (I)
   authors:
   - Richard Rado
@@ -52,7 +69,7 @@ sources:
   relationship: background
   note: >-
     Published in Proc. London Math. Soc. (2) 51 (1949), pp. 232-264, Theorem 10. Establishes the
-    classical lower bound f(B^2) >= pi / (8 * sqrt(3)) using Blichfeldt's principle on the
+    classical planar lower bound f(B^2) >= pi / (8 * sqrt(3)) using Blichfeldt's principle on the
     hexagonal lattice of minimal spacing 4.
 - title: "Rado's covering problem for cubes and balls: a survey"
   authors:
@@ -64,8 +81,9 @@ sources:
   relationship: background
   note: >-
     Survey (arXiv:2604.17509v3, November 2026) explicitly posing the improvement of Rado's 1949
-    unit-disk lower bound f(B^2) >= pi / (8 * sqrt(3)) as Open Problem 2 in Section 7.2.
-- title: High-dimensional Rado covering bounds
+    unit-disk lower bound f(B^2) >= pi / (8 * sqrt(3)) as Open Problem 2 in Section 7.2 and
+    discussing higher-dimensional ball covering bounds in Section 6.
+- title: On the weighted hard-core model and Rado's covering problem for congruent Euclidean balls
   authors:
   - Chengfei Xie
   - Gennian Ge
@@ -75,21 +93,38 @@ sources:
   relationship: background
   note: >-
     arXiv:2608.09744v2 (August 2026), citing Rado's 1949 bound pi / (8 * sqrt(3)) as the planar
-    state of the art for congruent unit disks.
+    state of the art and giving the combinatorial bound 2 / (3^d + 2^d) (2 / 35 at d = 3).
+- title: Exponential improvements in Rado's covering problem
+  authors:
+  - Gian Maria Dall'Ara
+  - Adrian Dumitrescu
+  year: 2026
+  location: https://arxiv.org/abs/2609.25288
+  type: paper
+  relationship: background
+  note: >-
+    arXiv:2609.25288v2 (September 2026), Theorem 1.1, giving exponential high-dimensional
+    improvements ((4 + 5 + 2*sqrt(3))^-1 at d = 2 and (8 + (5 + 2*sqrt(3))^(3/2))^-1 at d = 3).
 related_formalizations:
 - id: https://github.com/tomato414941/truth-mines/tree/381820e8d40190f34695b818655e2ca72e332c8c/TruthMines/RadoDiskCovering
   relationship: adapts
   note: >-
-    Initial Lean 4 formalization in the truth-mines repository (commit
-    381820e8d40190f34695b818655e2ca72e332c8c) from which this standalone Lean 4.35.0 module-system
-    package was extracted and adapted for Palomar Comparator verification.
+    Initial 2D Lean 4 formalization in the truth-mines repository (commit
+    381820e8d40190f34695b818655e2ca72e332c8c) packaged in v1.0.0 of this repository.
+- id: https://github.com/tomato414941/truth-mines/tree/62e0c33b9e1c6a1bb46ab4f566c9cc789fd80652/TruthMines/RadoBallCovering
+  relationship: adapts
+  note: >-
+    Initial 3D and general-d Lean 4 formalization in the truth-mines repository (commit
+    62e0c33b9e1c6a1bb46ab4f566c9cc789fd80652) packaged in v2.0.0 of this repository.
 status:
   scope: >-
-    Complete sorry-free Lean 4.35.0 formalization of all seven compared theorems in Challenge.lean
-    using only standard axioms [propext, Classical.choice, Quot.sound]. Proves
-    pi / (8 * sqrt(3)) < 571 / 2500 <= f(B^2) <= 1 / 4 for congruent unit disks in R^2 together
-    with arbitrary positive-radius and open-disk corollaries. Does not settle the conjecture
-    f(B^2) = 1 / 4 or higher-dimensional improvements in R^3.
+    Complete sorry-free Lean 4.35.0 formalization of all nineteen compared theorems in
+    Challenge.lean using only standard axioms [propext, Classical.choice, Quot.sound]. Proves
+    pi / (8 * sqrt(3)) < 571 / 2500 <= f(B^2) <= 1 / 4 in R^2,
+    pi / (24 * sqrt(2)) < 9661 / 100000 <= 65267 * pi / (1500625 * sqrt(2)) <= f(B^3) <= 1 / 8 in
+    R^3, the general-dimension upper bound f(B^d) <= 1 / 2^d for all d >= 1, and arbitrary
+    positive-radius and open-ball corollaries in R^2 and general R^d. Does not settle f(B^2) = 1/4,
+    f(B^3) < 1/8, or improving the classical Hurwitz D_4 bound pi^2 / 256 in R^4.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -101,35 +136,35 @@ automation:
   - method: agent
     framework: AI coding agents under human supervision
     tool_setup: >-
-      AI-assisted proof construction, Lean 4 formalization, independent cross-vendor automated
-      audit, and standalone Lean 4.35.0 module-system packaging under supervision of tomato414941.
+      AI-assisted proof construction, Lean 4 formalization, automated verification, and standalone
+      Lean 4.35.0 module-system packaging under supervision of tomato414941.
   notes: >-
-    Initial proof development and Lean 4 formalization in truth-mines were developed with AI
-    assistance under supervision of tomato414941, checked by an independent cross-vendor automated
-    audit, and ported to standalone Lean 4.35.0 module syntax for Palomar Comparator verification.
+    Proof development and Lean 4 formalization in truth-mines were developed with AI assistance
+    under supervision of tomato414941 and ported to standalone Lean 4.35.0 module syntax for
+    Palomar Comparator verification.
 fidelity:
   divergences: >-
-    Planar disks are formalized as Metric.closedBall and Metric.ball in EuclideanSpace R (Fin 2)
+    Euclidean balls are formalized as Metric.closedBall and Metric.ball in EuclideanSpace R (Fin d)
     equipped with Mathlib's Lebesgue measure (MeasureTheory.volume), with covering ratios stated in
     ENNReal via ENNReal.ofReal c * volume (unionClosedBalls X 1) <= volume (unionClosedBalls Y 1)
-    and f(B^2) defined as sSup {c : R | UnitDiskCoveringRatio c}. Equivalence with arbitrary
-    positive radius r > 0 and open-disk formulations is proved explicitly in Defs.lean and included
+    and f(B^2) / f(B^d) defined via sSup. Equivalence with arbitrary positive radius r > 0 and
+    open-ball formulations is proved explicitly for both R^2 and general R^d (d >= 1) and included
     in Challenge.lean.
 review:
   status: agent-reviewed
   reviewers:
-  - Independent cross-vendor automated proof and statement-alignment audit
-  - Automated standalone Lean 4.35.0 packaging and Palomar Comparator verification
+  - Independent cross-vendor automated proof and statement-alignment audit (2D v1.0.0)
+  - Automated Lean 4.35.0 build, axiom, and Palomar Comparator verification (2D and 3D v2.0.0)
   notes: >-
     No independent human mathematical peer review has been performed; tomato414941 supervised the
-    workflow as responsible author and maintainer. The upstream formalization underwent an
-    independent cross-vendor automated audit checking definitions, theorem statements, and proof
-    integrity against Rado (1949) and Dall'Ara and Dumitrescu (arXiv:2604.17509v3). All seven
-    compared theorems are verified by Lean 4.35.0 and Palomar Comparator.
+    workflow as responsible author and maintainer. All nineteen compared theorems are verified by
+    Lean 4.35.0 and Palomar Comparator.
 alignment:
-  namespace: RadoDiskCovering
+  namespaces:
+  - RadoDiskCovering
+  - RadoBallCovering
   statements:
-  - source: Improved lower bound f(B^2) >= 571 / 2500 (Dall'Ara and Dumitrescu arXiv:2604.17509v3, Open Problem 2)
+  - source: Improved 2D lower bound f(B^2) >= 571 / 2500 (Dall'Ara and Dumitrescu arXiv:2604.17509v3, Open Problem 2)
     lean: RadoDiskCovering.unitDiskCoveringRatio_571_2500
     module: Challenge
     status: proved
@@ -142,7 +177,7 @@ alignment:
     status: proved
     note: >-
       Direct formal comparison pi / (8 * sqrt(3)) < 571 / 2500.
-  - source: Lower bound 571 / 2500 <= f(B^2) on the supremum covering constant
+  - source: Lower bound 571 / 2500 <= f(B^2) on the planar supremum covering constant
     lean: RadoDiskCovering.le_radoUnitDiskConstant_571_2500
     module: Challenge
     status: proved
@@ -154,22 +189,96 @@ alignment:
     status: proved
     note: >-
       Directly resolves Open Problem 2 of Dall'Ara and Dumitrescu (arXiv:2604.17509v3, Section 7.2).
-  - source: Classical upper bound f(B^2) <= 1 / 4
+  - source: Classical planar upper bound f(B^2) <= 1 / 4
     lean: RadoDiskCovering.radoUnitDiskConstant_le_quarter
     module: Challenge
     status: proved
     note: >-
       Witnessed by finite delta-nets of centers in the closed unit disk B(0, 1).
-  - source: Scaling invariance to congruent closed disks of any radius r > 0
+  - source: Planar scaling invariance to congruent closed disks of any radius r > 0
     lean: RadoDiskCovering.unitDiskCoveringRatio_closedBalls_of_pos
     module: Challenge
     status: proved
     note: >-
       Every valid unit-disk covering ratio holds for congruent closed disks of every positive radius.
-  - source: Open-disk corollary for any radius r > 0
+  - source: Planar open-disk corollary for any radius r > 0
     lean: RadoDiskCovering.unitDiskCoveringRatio_openBalls_of_pos
     module: Challenge
     status: proved
     note: >-
       Every valid unit-disk covering ratio holds for congruent open disks of every positive radius.
+  - source: Exact symbolic 3D lower bound f(B^3) >= 65267 * pi / (1500625 * sqrt(2))
+    lean: RadoBallCovering.unitBallCoveringRatio_3_symbolic
+    module: Challenge
+    status: proved
+    note: >-
+      Instantiates the zero-discretization-error shrunken FCC + quaternion B^4 bound at s = 35 / 9,
+      giving (1566408 / 1500625) * (pi / (24 * sqrt(2))).
+  - source: Strict symbolic separation pi / (24 * sqrt(2)) < 65267 * pi / (1500625 * sqrt(2))
+    lean: RadoBallCovering.fcc_bound_lt_symbolic
+    module: Challenge
+    status: proved
+    note: >-
+      Direct formal comparison showing a relative gain factor of 1566408 / 1500625 (> 1.0438).
+  - source: Symbolic lower bound 65267 * pi / (1500625 * sqrt(2)) <= f(B^3)
+    lean: RadoBallCovering.le_radoUnitBallConstant_3_symbolic
+    module: Challenge
+    status: proved
+    note: >-
+      Follows from unitBallCoveringRatio_3_symbolic and bddAbove_unitBallCoveringRatio 3.
+  - source: Rational comparison 9661 / 100000 <= 65267 * pi / (1500625 * sqrt(2))
+    lean: RadoBallCovering.rat_9661_100000_le_symbolic
+    module: Challenge
+    status: proved
+    note: >-
+      Direct numerical bound using pi > 3.141592 and sqrt(2) < 1.414214.
+  - source: Explicit rational 3D lower bound UnitBallCoveringRatio 3 (9661 / 100000)
+    lean: RadoBallCovering.unitBallCoveringRatio_3_9661_100000
+    module: Challenge
+    status: proved
+    note: >-
+      Every finite collection of closed unit balls in R^3 admits a pairwise-disjoint subcollection
+      covering at least 9661 / 100000 = 0.09661 of the union volume.
+  - source: Strict rational separation pi / (24 * sqrt(2)) < 9661 / 100000
+    lean: RadoBallCovering.fcc_bound_lt_9661_100000
+    module: Challenge
+    status: proved
+    note: >-
+      Direct formal comparison using pi < 3.1416 and sqrt(2) > 1.414213.
+  - source: Explicit rational lower bound 9661 / 100000 <= f(B^3)
+    lean: RadoBallCovering.le_radoUnitBallConstant_3_9661_100000
+    module: Challenge
+    status: proved
+    note: >-
+      Follows from unitBallCoveringRatio_3_9661_100000 and bddAbove_unitBallCoveringRatio 3.
+  - source: Strict improvement pi / (24 * sqrt(2)) < f(B^3) over Blichfeldt-FCC in R^3
+    lean: RadoBallCovering.rado_3d_beats_fcc
+    module: Challenge
+    status: proved
+    note: >-
+      Combines fcc_bound_lt_9661_100000 and le_radoUnitBallConstant_3_9661_100000.
+  - source: Classical 3D upper bound f(B^3) <= 1 / 8
+    lean: RadoBallCovering.radoUnitBallConstant_3_le_eighth
+    module: Challenge
+    status: proved
+    note: >-
+      Specialization of radoUnitBallConstant_le_inv_two_pow at d = 3.
+  - source: Classical general-dimension upper bound f(B^d) <= 1 / 2^d for all d >= 1
+    lean: RadoBallCovering.radoUnitBallConstant_le_inv_two_pow
+    module: Challenge
+    status: proved
+    note: >-
+      Witnessed by finite delta-nets of centers in the compact unit ball B(0, 1) in R^d.
+  - source: General-dimension scaling invariance to congruent closed balls of any radius r > 0
+    lean: RadoBallCovering.unitBallCoveringRatio_closedBalls_of_pos
+    module: Challenge
+    status: proved
+    note: >-
+      Every valid unit-ball covering ratio in R^d holds for congruent closed balls of every r > 0.
+  - source: General-dimension open-ball corollary for any radius r > 0 and d >= 1
+    lean: RadoBallCovering.unitBallCoveringRatio_openBalls_of_pos
+    module: Challenge
+    status: proved
+    note: >-
+      Every valid unit-ball covering ratio in R^d (d >= 1) holds for congruent open balls of every r > 0.
 acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator).
