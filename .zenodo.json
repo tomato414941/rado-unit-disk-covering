@@ -1,0 +1,38 @@
+{
+  "title": "Improving Rado's 1949 Unit-Disk Covering Bound to 571/2500 (Lean 4)",
+  "description": "Machine-checked Lean 4.35.0 formalization improving Richard Rado's 1949 Theorem 10 lower bound f(B^2) >= pi / (8 * sqrt(3)) (~0.226725) for congruent unit disks in R^2 to pi / (8 * sqrt(3)) < 571 / 2500 = 0.2284 <= f(B^2) <= 1 / 4, resolving Open Problem 2 of Dall'Ara and Dumitrescu (arXiv:2604.17509v3, Section 7.2), together with arbitrary positive-radius and open-disk corollaries, using only standard Lean axioms (propext, Quot.sound, Classical.choice). Developed with AI assistance under human supervision and audited by an independent cross-vendor automated review; no independent human peer review has been performed.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "tomato414941"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Rado covering problem",
+    "unit disks",
+    "discrete geometry",
+    "Voronoi cells",
+    "Blichfeldt principle",
+    "hexagonal lattice"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/2604.17509",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2608.09744",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1112/plms/s2-51.3.232",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

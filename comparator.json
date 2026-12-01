@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RadoDiskCovering.unitDiskCoveringRatio_571_2500",
+    "RadoDiskCovering.rado_1949_bound_lt_571_2500",
+    "RadoDiskCovering.le_radoUnitDiskConstant_571_2500",
+    "RadoDiskCovering.rado_unit_disks_beats_1949",
+    "RadoDiskCovering.radoUnitDiskConstant_le_quarter",
+    "RadoDiskCovering.unitDiskCoveringRatio_closedBalls_of_pos",
+    "RadoDiskCovering.unitDiskCoveringRatio_openBalls_of_pos"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
