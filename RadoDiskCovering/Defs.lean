@@ -9,10 +9,12 @@ public import RadoDiskCovering.ChallengeDefs
 # Basic Volume, Disjointness, Upper Bound, and Scaling Lemmas
 
 This module builds on the shared core definitions in `RadoDiskCovering.ChallengeDefs`
-(`unionClosedBalls`, `unionOpenBalls`, `UnitDiskCoveringRatio`, `radoUnitDiskConstant`) to prove
-basic disjointness and planar Lebesgue-measure lemmas in `EuclideanSpace ℝ (Fin d)`, the classical
-upper bound `f(B²) ≤ 1 / 4` (`radoUnitDiskConstant_le_quarter`), and scaling and open-disk
-corollaries (`unitDiskCoveringRatio_closedBalls_of_pos`, `unitDiskCoveringRatio_openBalls_of_pos`).
+(`unionClosedBalls`, `intVec`, `UnitBallCoveringRatio`, `radoUnitBallConstant`, `unitBallVol`) to
+define the planar specializations (`unionOpenBalls`, `UnitDiskCoveringRatio`,
+`radoUnitDiskConstant`) and prove basic disjointness and planar Lebesgue-measure lemmas in
+`EuclideanSpace ℝ (Fin d)`, the classical upper bound `f(B²) ≤ 1 / 4`
+(`radoUnitDiskConstant_le_quarter`), and scaling and open-disk corollaries
+(`unitDiskCoveringRatio_closedBalls_of_pos`, `unitDiskCoveringRatio_openBalls_of_pos`).
 -/
 
 set_option autoImplicit false
@@ -23,6 +25,24 @@ namespace RadoDiskCovering
 
 open MeasureTheory Set Finset
 open scoped Pointwise
+
+/-- Union of open Euclidean balls of radius `r` centered at `X`. -/
+def unionOpenBalls {d : ℕ} (X : Finset (EuclideanSpace ℝ (Fin d))) (r : ℝ) :
+    Set (EuclideanSpace ℝ (Fin d)) :=
+  ⋃ c ∈ X, Metric.ball c r
+
+/-- A real number `c` is a valid covering ratio for congruent unit disks in `ℝ²` if every finite
+collection of closed unit disks admits a pairwise-disjoint subcollection covering at least a
+fraction `c` of the total area of the union. -/
+def UnitDiskCoveringRatio (c : ℝ) : Prop :=
+  ∀ X : Finset (EuclideanSpace ℝ (Fin 2)),
+    ∃ Y ⊆ X,
+      (Y : Set (EuclideanSpace ℝ (Fin 2))).PairwiseDisjoint (fun x => Metric.closedBall x 1) ∧
+      ENNReal.ofReal c * volume (unionClosedBalls X 1) ≤ volume (unionClosedBalls Y 1)
+
+/-- Radó's covering constant `f(B²)` for congruent unit disks in `ℝ²`. -/
+noncomputable def radoUnitDiskConstant : ℝ :=
+  sSup {c : ℝ | UnitDiskCoveringRatio c}
 
 /-- Two closed unit balls in Euclidean space are disjoint if and only if their centers are at
 distance strictly greater than `2`. -/

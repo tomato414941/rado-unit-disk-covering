@@ -4,3 +4,4 @@ public import RadoLatticeCovering.OrthogonalHaar
 public import RadoLatticeCovering.ConeVolume
 public import RadoLatticeCovering.GeneralBound
 public import RadoLatticeCovering.D4AndE8
+public import RadoLatticeCovering.Main

@@ -4,11 +4,10 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 /-!
-# Shared Core Definitions for Radó's Covering Problem on Congruent Unit Disks
+# Shared Challenge Definitions for `RadoDiskCovering`
 
-Core definitions (`unionClosedBalls`, `unionOpenBalls`, `intVec`, `UnitDiskCoveringRatio`,
-`radoUnitDiskConstant`) kept with identical minimal imports and declarations matching
-`Challenge.lean`.
+Byte-identical copy of the header and core definitions from `Challenge.lean` shared by all solution
+modules.
 -/
 
 set_option autoImplicit false
@@ -24,26 +23,25 @@ def unionClosedBalls {d : ℕ} (X : Finset (EuclideanSpace ℝ (Fin d))) (r : �
     Set (EuclideanSpace ℝ (Fin d)) :=
   ⋃ c ∈ X, Metric.closedBall c r
 
-/-- Union of open Euclidean balls of radius `r` centered at `X`. -/
-def unionOpenBalls {d : ℕ} (X : Finset (EuclideanSpace ℝ (Fin d))) (r : ℝ) :
-    Set (EuclideanSpace ℝ (Fin d)) :=
-  ⋃ c ∈ X, Metric.ball c r
-
 /-- Embed an integer lattice coordinate `z : Fin d → ℤ` into `EuclideanSpace ℝ (Fin d)`. -/
 noncomputable def intVec {d : ℕ} (z : Fin d → ℤ) : EuclideanSpace ℝ (Fin d) :=
   (WithLp.equiv 2 (Fin d → ℝ)).symm (fun k => (z k : ℝ))
 
-/-- A real number `c` is a valid covering ratio for congruent unit disks in `ℝ²` if every finite
-collection of closed unit disks admits a pairwise-disjoint subcollection covering at least a
-fraction `c` of the total area of the union. -/
-def UnitDiskCoveringRatio (c : ℝ) : Prop :=
-  ∀ X : Finset (EuclideanSpace ℝ (Fin 2)),
+/-- `UnitBallCoveringRatio d c` means that every finite collection of closed unit balls in `ℝ^d`
+contains a pairwise-disjoint subcollection whose union occupies at least a fraction `c` of the
+total Lebesgue volume of the union. -/
+def UnitBallCoveringRatio (d : ℕ) (c : ℝ) : Prop :=
+  ∀ X : Finset (EuclideanSpace ℝ (Fin d)),
     ∃ Y ⊆ X,
-      (Y : Set (EuclideanSpace ℝ (Fin 2))).PairwiseDisjoint (fun x => Metric.closedBall x 1) ∧
+      (Y : Set (EuclideanSpace ℝ (Fin d))).PairwiseDisjoint (fun x => Metric.closedBall x 1) ∧
       ENNReal.ofReal c * volume (unionClosedBalls X 1) ≤ volume (unionClosedBalls Y 1)
 
-/-- Radó's covering constant `f(B²)` for congruent unit disks in `ℝ²`. -/
-noncomputable def radoUnitDiskConstant : ℝ :=
-  sSup {c : ℝ | UnitDiskCoveringRatio c}
+/-- Radó's covering constant `f(B^d)` for congruent closed unit balls in `ℝ^d`. -/
+noncomputable def radoUnitBallConstant (d : ℕ) : ℝ :=
+  sSup {c : ℝ | UnitBallCoveringRatio d c}
+
+/-- Real-valued `d`-dimensional Lebesgue volume of the closed unit ball `B^d ⊂ ℝ^d`. -/
+noncomputable def unitBallVol (d : ℕ) : ℝ :=
+  (volume (Metric.closedBall (0 : EuclideanSpace ℝ (Fin d)) 1)).toReal
 
 end RadoDiskCovering
