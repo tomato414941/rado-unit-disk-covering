@@ -34,9 +34,9 @@ namespace RadoBallCovering
 
 open MeasureTheory Set Finset
 open RadoDiskCovering
-  (unionClosedBalls unionOpenBalls voronoiCell mem_voronoiCell_iff dist_le_of_mem_voronoiCell
+  (unionOpenBalls voronoiCell mem_voronoiCell_iff dist_le_of_mem_voronoiCell
     measurableSet_voronoiCell pairwise_disjoint_voronoiCell iUnion_voronoiCell_eq
-    volume_outerShell_le intVec intVec_apply)
+    volume_outerShell_le intVec_apply)
 
 /-! ## Shrunken FCC lattice `D₃(s)` -/
 

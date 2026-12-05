@@ -51,13 +51,13 @@ namespace RadoLatticeCovering
 
 open MeasureTheory Set Finset Function
 open RadoDiskCovering
-  (unionClosedBalls voronoiCell mem_voronoiCell_iff dist_le_of_mem_voronoiCell
+  (voronoiCell mem_voronoiCell_iff dist_le_of_mem_voronoiCell
     measurableSet_voronoiCell pairwise_disjoint_voronoiCell iUnion_voronoiCell_eq
-    exists_indep_card_add_edges_ge intVec fundCell measurableSet_fundCell
+    exists_indep_card_add_edges_ge fundCell measurableSet_fundCell
     volume_fundCell_le exists_finset_box_covering lintegral_lattice_count_eq_volume)
 open RadoBallCovering
-  (UnitBallCoveringRatio radoUnitBallConstant disjoint_closedBall_one_iff
-    volume_unionClosedBalls_pairwiseDisjoint le_radoUnitBallConstant)
+  (unionClosedBalls intVec unitBallVol UnitBallCoveringRatio radoUnitBallConstant
+    disjoint_closedBall_one_iff volume_unionClosedBalls_pairwiseDisjoint le_radoUnitBallConstant)
 
 /-! ## General-dimension lexicographic strict order on `Fin m → ℤ` -/
 

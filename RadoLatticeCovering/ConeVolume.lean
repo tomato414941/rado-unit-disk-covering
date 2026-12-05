@@ -41,8 +41,9 @@ namespace RadoLatticeCovering
 
 open MeasureTheory Set Finset
 open RadoDiskCovering
-  (unionClosedBalls unionOpenBalls voronoiCell mem_voronoiCell_iff dist_le_of_mem_voronoiCell
+  (unionOpenBalls voronoiCell mem_voronoiCell_iff dist_le_of_mem_voronoiCell
     measurableSet_voronoiCell pairwise_disjoint_voronoiCell volume_outerShell_le)
+open RadoBallCovering (unionClosedBalls unitBallVol)
 
 /-! ## Unit-ball volumes and elementary scaling -/
 

@@ -1,12 +1,12 @@
 # Improved lower bounds and universal Blichfeldt non-sharpness for Radó's covering problem on unit balls
 
-This note gives a self-contained mathematical proof of the results formalized in Lean 4 (`v4.35.0`) in this repository, unified in the single Palomar Comparator-checked master theorem `RadoDiskCovering.rado_ball_covering_bounds` in `Challenge.lean` (proved in `RadoLatticeCovering/Main.lean`) together with all thirty-one individual theorems across the `RadoDiskCovering`, `RadoBallCovering`, and `RadoLatticeCovering` namespaces.
+This note gives a self-contained mathematical proof of the results formalized in Lean 4 (`v4.35.0`) in this repository, unified in the single Palomar Comparator-checked master theorem `RadoBallCovering.rado_ball_covering_bounds` in `Challenge.lean` (proved in `RadoLatticeCovering/Main.lean`) together with all thirty-one individual theorems across the `RadoDiskCovering`, `RadoBallCovering`, and `RadoLatticeCovering` namespaces.
 
 ---
 
 ## 1. Statements and context
 
-Let $\mathbb{R}^d$ denote `EuclideanSpace ℝ (Fin d)` equipped with its $d$-dimensional Lebesgue measure $\mu$ (`MeasureTheory.volume`), and let $\operatorname{vol}_d(B^d) := \mu(\overline{B}(0, 1)) \in \mathbb{R}_{>0}$ (`RadoLatticeCovering.unitBallVol d`). For a finite set of centers $X \subset \mathbb{R}^d$ and a radius $r \in \mathbb{R}$, define the closed-ball union (`RadoDiskCovering.unionClosedBalls`) and open-ball union (`RadoDiskCovering.unionOpenBalls`) by
+Let $\mathbb{R}^d$ denote `EuclideanSpace ℝ (Fin d)` equipped with its $d$-dimensional Lebesgue measure $\mu$ (`MeasureTheory.volume`), and let $\operatorname{vol}_d(B^d) := \mu(\overline{B}(0, 1)) \in \mathbb{R}_{>0}$ (`RadoBallCovering.unitBallVol d`). For a finite set of centers $X \subset \mathbb{R}^d$ and a radius $r \in \mathbb{R}$, define the closed-ball union (`RadoBallCovering.unionClosedBalls`) and open-ball union (`RadoDiskCovering.unionOpenBalls`) by
 $$U_r(X) := \bigcup_{c \in X} \overline{B}(c, r), \qquad U_r^\circ(X) := \bigcup_{c \in X} B(c, r).$$
 A real number $c$ is a valid unit-ball covering ratio in $\mathbb{R}^d$ (`RadoBallCovering.UnitBallCoveringRatio d c`, and for $d = 2$, `RadoDiskCovering.UnitDiskCoveringRatio c`) if every finite set $X \subset \mathbb{R}^d$ admits a subset $Y \subseteq X$ such that the closed unit balls $\{\overline{B}(y, 1) : y \in Y\}$ are pairwise disjoint and satisfy
 $$\operatorname{ofReal}(c) \cdot \mu(U_1(X)) \le \mu(U_1(Y)).$$
@@ -14,7 +14,7 @@ Radó's covering constants are
 $$f(B^2) := \sup \{c \in \mathbb{R} : \mathrm{UnitDiskCoveringRatio}(c)\}, \qquad f(B^d) := \sup \{c \in \mathbb{R} : \mathrm{UnitBallCoveringRatio}(d, c)\}$$
 (`RadoDiskCovering.radoUnitDiskConstant` and `RadoBallCovering.radoUnitBallConstant d`).
 
-For any full-rank lattice $L : \mathbb{R}^d \simeq_L \mathbb{R}^d$ with minimal nonzero vector length $\ge \ell_1 > 0$ (on `RadoDiskCovering.intVec z`, $z \in \mathbb{Z}^d \setminus \{0\}$) and covolume $|\det L|$, rescaling $L$ to minimal spacing $4$ and averaging over translates via Blichfeldt's principle (Radó 1949) yields the classical lattice lower bound
+For any full-rank lattice $L : \mathbb{R}^d \simeq_L \mathbb{R}^d$ with minimal nonzero vector length $\ge \ell_1 > 0$ (on `RadoBallCovering.intVec z`, $z \in \mathbb{Z}^d \setminus \{0\}$) and covolume $|\det L|$, rescaling $L$ to minimal spacing $4$ and averaging over translates via Blichfeldt's principle (Radó 1949) yields the classical lattice lower bound
 $$f(B^d) \ge \frac{\operatorname{vol}_d(B^d)}{|\det L| \cdot (4 / \ell_1)^d}.$$
 In particular, the optimal lattice sphere packings $A_2$ (hexagonal, $d = 2$), $D_3$ (FCC, $d = 3$), $D_4$ (Hurwitz, $d = 4$), and $E_8$ (optimal in $\mathbb{R}^8$ by Viazovska 2017) give the classical lower bounds $\pi / (8\sqrt{3}) \approx 0.226725$, $\pi / (24\sqrt{2}) \approx 0.092560$, $\pi^2 / 256 \approx 0.038553$, and $\pi^4 / 98304 \approx 0.0009909$. Improving the planar bound is Open Problem 2 in Gian Maria Dall'Ara and Adrian Dumitrescu (*Rado's covering problem for cubes and balls: a survey*, `arXiv:2604.17509v3`, Section 7.2).
 
@@ -226,12 +226,23 @@ Both lattices are given by lower-triangular integer basis maps, so determinants 
 
 ## 7. Cross-reference table
 
-### 7.1 Challenge master theorem and planar/shared modules (`RadoDiskCovering.*`)
+### 7.1 Challenge master theorem, shared core definitions, and 3D/general-dimension unit balls (`RadoBallCovering.*`)
+
+| Mathematical result | Lean file | Declaration (`RadoBallCovering.*`) |
+|---|---|---|
+| Core challenge definitions (`U_r`, `intVec`, `UnitBallCoveringRatio`, `f(B^d)`, `vol_d(B^d)`) | `Challenge.lean`, `RadoBallCovering/ChallengeDefs.lean` | `unionClosedBalls`, `intVec`, `UnitBallCoveringRatio`, `radoUnitBallConstant`, `unitBallVol` |
+| Palomar Comparator master theorem (universal Blichfeldt non-sharpness, 2D/3D/4D/8D records, `f(B^d) ≤ 1 / 2^d`) | `Challenge.lean`, `RadoLatticeCovering/Main.lean` | `rado_ball_covering_bounds` |
+| 3D/4D ball volumes, Theorem 3 (`f(B^d) ≤ 1 / 2^d`, scaling, open balls) | `RadoBallCovering/Defs.lean` | `volume_closedBall_three`, `volume_closedBall_four`, `unitBallCoveringRatio_le_inv_two_pow`, `radoUnitBallConstant_le_inv_two_pow`, `unitBallCoveringRatio_closedBalls_of_pos`, `unitBallCoveringRatio_openBalls_of_pos` |
+| Quaternion algebra, `B⁴` isometries, `quatRotMap`, transitivity on `S²` | `RadoBallCovering/QuaternionRotation.lean` | `qmul`, `qconj`, `qmul_norm_sq`, `leftMulIsometry`, `rightMulIsometry`, `quatRotMap`, `quatRotLinearIsometry`, `exists_unitQuat_rot_e3` |
+| Theorem 5.1 (exact `B⁴` cone and spherical-cap volume) | `RadoBallCovering/QuaternionRotation.lean` | `split2x2`, `volume_preserving_split2x2`, `volume_b4_cone_eq`, `volume_b4_cap_eq` |
+| Shrunken FCC lattice `D₃(s)`, covolume `s³ / √2`, 12 kissing vectors | `RadoBallCovering/FCCLattice.lean` | `fccEquiv`, `abs_det_fccEquiv`, `fccQuadForm`, `norm_sq_fccEquiv_intVec`, `fccKissing12`, `card_fccKissing12`, `fcc_close_step_mem_kissing12` |
+| Exact 1D Tonelli + FTC Voronoi-shell cap-penalty bound | `RadoBallCovering/FCCLattice.lean` | `capPenalty`, `capPenaltyDeriv`, `shellPenaltyIntegral`, `capPenalty_eq_lintegral_indicator`, `lintegral_capPenaltyDeriv_mul_shell`, `sum_lintegral_voronoi_capPenalty_le` |
+| Parametric 3D bound and Theorem 2 (`π / (24 √2) < 9661 / 100000 ≤ 65267 π / (1500625 √2) ≤ f(B³) ≤ 1 / 8`) | `RadoBallCovering/MainBound.lean` | `unitBallCoveringRatio_3_of_spacing`, `shellPenaltyIntegral_35_9`, `unitBallCoveringRatio_3_symbolic`, `fcc_bound_lt_symbolic`, `le_radoUnitBallConstant_3_symbolic`, `rat_9661_100000_le_symbolic`, `unitBallCoveringRatio_3_9661_100000`, `fcc_bound_lt_9661_100000`, `le_radoUnitBallConstant_3_9661_100000`, `rado_3d_beats_fcc`, `radoUnitBallConstant_3_le_eighth` |
+
+### 7.2 Planar unit disks and shared general-dimension building blocks (`RadoDiskCovering.*`)
 
 | Mathematical result | Lean file | Declaration (`RadoDiskCovering.*`) |
 |---|---|---|
-| Core challenge definitions (`U_r`, `intVec`, `UnitBallCoveringRatio`, `f(B^d)`, `vol_d(B^d)`) | `Challenge.lean`, `RadoDiskCovering/ChallengeDefs.lean` | `unionClosedBalls`, `intVec`, `UnitBallCoveringRatio`, `radoUnitBallConstant`, `unitBallVol` |
-| Palomar Comparator master theorem (universal Blichfeldt non-sharpness, 2D/3D/4D/8D records, `f(B^d) ≤ 1 / 2^d`) | `Challenge.lean`, `RadoLatticeCovering/Main.lean` | `rado_ball_covering_bounds` |
 | Planar definitions (`U_r°`, 2D covering ratio, `f(B²)`) and disjointness/area lemmas | `RadoDiskCovering/Defs.lean` | `unionOpenBalls`, `UnitDiskCoveringRatio`, `radoUnitDiskConstant`, `disjoint_closedBall_one_iff`, `volume_closedBall_two`, `volume_closedBall_two_one`, `volume_unionClosedBalls_pairwiseDisjoint`, `volume_unionClosedBalls_eq_unionOpenBalls` |
 | Planar upper bound (`f(B²) ≤ 1 / 4`), scaling, open disks | `RadoDiskCovering/Defs.lean` | `radoUnitDiskConstant_le_quarter`, `unitDiskCoveringRatio_closedBalls_of_pos`, `unitDiskCoveringRatio_openBalls_of_pos` |
 | Lemma 3.1 (conflict-graph edge deletion) | `RadoDiskCovering/ConflictGraph.lean` | `exists_indep_card_add_edges_ge` |
@@ -240,22 +251,10 @@ Both lattices are given by lower-triangular integer basis maps, so determinants 
 | Rotated hexagonal lattice, symmetry, discrete analytic bounds | `RadoDiskCovering/HexagonalLattice.lean` | `hexEquiv`, `det_hexEquiv`, `hex_close_pair_is_posStep`, `collisionSet`, `volume_collisionSet_neg`, `card_cos_ge_cos_le`, `cos_alpha_le`, `sum_sqrt_le`, `sum_by_parts_shells` |
 | Theorem 1 (`π / (8 √3) < 571 / 2500 ≤ f(B²)`) | `RadoDiskCovering/MainBound.lean` | `unitDiskCoveringRatio_of_param`, `unitDiskCoveringRatio_571_2500`, `rado_1949_bound_lt_571_2500`, `le_radoUnitDiskConstant_571_2500`, `rado_unit_disks_beats_1949` |
 
-### 7.2 3D and general-dimension unit balls (`RadoBallCovering.*`)
-
-| Mathematical result | Lean file | Declaration (`RadoBallCovering.*`) |
-|---|---|---|
-| General-`d` definitions (`UnitBallCoveringRatio`, `f(B^d)`), 3D/4D ball volumes, Theorem 3 (`f(B^d) ≤ 1 / 2^d`, scaling, open balls) | `RadoBallCovering/Defs.lean` | `UnitBallCoveringRatio`, `radoUnitBallConstant`, `volume_closedBall_three`, `volume_closedBall_four`, `unitBallCoveringRatio_le_inv_two_pow`, `radoUnitBallConstant_le_inv_two_pow`, `unitBallCoveringRatio_closedBalls_of_pos`, `unitBallCoveringRatio_openBalls_of_pos` |
-| Quaternion algebra, `B⁴` isometries, `quatRotMap`, transitivity on `S²` | `RadoBallCovering/QuaternionRotation.lean` | `qmul`, `qconj`, `qmul_norm_sq`, `leftMulIsometry`, `rightMulIsometry`, `quatRotMap`, `quatRotLinearIsometry`, `exists_unitQuat_rot_e3` |
-| Theorem 5.1 (exact `B⁴` cone and spherical-cap volume) | `RadoBallCovering/QuaternionRotation.lean` | `split2x2`, `volume_preserving_split2x2`, `volume_b4_cone_eq`, `volume_b4_cap_eq` |
-| Shrunken FCC lattice `D₃(s)`, covolume `s³ / √2`, 12 kissing vectors | `RadoBallCovering/FCCLattice.lean` | `fccEquiv`, `abs_det_fccEquiv`, `fccQuadForm`, `norm_sq_fccEquiv_intVec`, `fccKissing12`, `card_fccKissing12`, `fcc_close_step_mem_kissing12` |
-| Exact 1D Tonelli + FTC Voronoi-shell cap-penalty bound | `RadoBallCovering/FCCLattice.lean` | `capPenalty`, `capPenaltyDeriv`, `shellPenaltyIntegral`, `capPenalty_eq_lintegral_indicator`, `lintegral_capPenaltyDeriv_mul_shell`, `sum_lintegral_voronoi_capPenalty_le` |
-| Parametric 3D bound and Theorem 2 (`π / (24 √2) < 9661 / 100000 ≤ 65267 π / (1500625 √2) ≤ f(B³) ≤ 1 / 8`) | `RadoBallCovering/MainBound.lean` | `unitBallCoveringRatio_3_of_spacing`, `shellPenaltyIntegral_35_9`, `unitBallCoveringRatio_3_symbolic`, `fcc_bound_lt_symbolic`, `le_radoUnitBallConstant_3_symbolic`, `rat_9661_100000_le_symbolic`, `unitBallCoveringRatio_3_9661_100000`, `fcc_bound_lt_9661_100000`, `le_radoUnitBallConstant_3_9661_100000`, `rado_3d_beats_fcc`, `radoUnitBallConstant_3_le_eighth` |
-
 ### 7.3 Universal Blichfeldt non-sharpness, 4D `D₄`, and 8D `E₈` (`RadoLatticeCovering.*`)
 
 | Mathematical result | Lean file | Declaration (`RadoLatticeCovering.*`) |
 |---|---|---|
-| Core `unitBallVol` definition | `RadoBallCovering/Defs.lean` | `unitBallVol` |
 | Compactness of `O(d)`, Haar measure, Householder transitivity, Theorem 6.1 | `RadoLatticeCovering/OrthogonalHaar.lean` | `Orth`, `orthHaar`, `orthApply`, `householderMat`, `exists_orth_apply_eq`, `orthHaar_cap_mul_volume_ball_eq_cone` |
 | Lemma 6.2 (`B^{d+1}` cone bound), radial collision bound, closed-form Voronoi-shell penalty | `RadoLatticeCovering/ConeVolume.lean` | `splitFirstRestFun`, `volume_ball_cone_le`, `capSlope`, `coneCapBound`, `closedShellPenalty`, `orthHaar_collision_le`, `sum_lintegral_voronoi_coneCap_le` |
 | Parametric general-`d` engine and Theorem 4 (universal Blichfeldt non-sharpness) | `RadoLatticeCovering/GeneralBound.lean` | `rotLattice`, `unitBallCoveringRatio_of_shrunkenLattice`, `exists_unitBallCoveringRatio_gt_blichfeldt`, `radoUnitBallConstant_gt_blichfeldt` |
@@ -271,4 +270,4 @@ Both lattices are given by lower-triangular integer basis maps, so determinants 
 - C. Xie and G. Ge, *On the weighted hard-core model and Rado's covering problem for congruent Euclidean balls*, `arXiv:2608.09744v2` (August 2026), Theorem 1.4. [arXiv:2608.09744](https://arxiv.org/abs/2608.09744)
 - G. M. Dall'Ara and A. Dumitrescu, *Exponential improvements in Rado's covering problem*, `arXiv:2609.25288v2` (September 2026), Theorem 1.1. [arXiv:2609.25288](https://arxiv.org/abs/2609.25288)
 
-**Verification and disclosure.** The complete formalization in `Challenge.lean`, `Solution.lean`, `RadoDiskCovering/*.lean`, `RadoBallCovering/*.lean`, and `RadoLatticeCovering/*.lean` compiles sorry-free under Lean `v4.35.0` using only standard axioms (`propext`, `Quot.sound`, `Classical.choice`) and is configured for Palomar Comparator verification of `RadoDiskCovering.rado_ball_covering_bounds` (`comparator.json`). The proof and Lean formalization were developed with AI assistance under human supervision by Toru Tanaka; they have not yet undergone independent human peer review.
+**Verification and disclosure.** The complete formalization in `Challenge.lean`, `Solution.lean`, `RadoDiskCovering/*.lean`, `RadoBallCovering/*.lean`, and `RadoLatticeCovering/*.lean` compiles sorry-free under Lean `v4.35.0` using only standard axioms (`propext`, `Quot.sound`, `Classical.choice`) and is configured for Palomar Comparator verification of `RadoBallCovering.rado_ball_covering_bounds` (`comparator.json`). The proof and Lean formalization were developed with AI assistance under human supervision by Toru Tanaka; they have not yet undergone independent human peer review.

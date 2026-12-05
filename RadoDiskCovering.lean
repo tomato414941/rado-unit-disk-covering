@@ -1,6 +1,5 @@
 module
 
-public import RadoDiskCovering.ChallengeDefs
 public import RadoDiskCovering.Defs
 public import RadoDiskCovering.ConflictGraph
 public import RadoDiskCovering.VoronoiShell

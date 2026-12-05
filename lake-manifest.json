@@ -111,7 +111,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "rado_unit_disk_covering",
+ "name": "rado_unit_ball_covering",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }

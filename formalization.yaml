@@ -7,7 +7,7 @@ project:
     Blichfeldt's 1949 lattice bound for Rado's covering problem in every dimension d >= 2,
     together with explicit shrunken-lattice lower bounds in R^2, R^3, R^4 (D_4), and R^8 (E_8)
     and the classical upper bound f(B^d) <= 1 / 2^d for all d >= 1, unified in the single Palomar
-    Comparator-checked master theorem RadoDiskCovering.rado_ball_covering_bounds in Challenge.lean
+    Comparator-checked master theorem RadoBallCovering.rado_ball_covering_bounds in Challenge.lean
     (with all thirty-one individual theorems, including scaling and open-ball corollaries for all
     d >= 1, proved across the RadoDiskCovering, RadoBallCovering, and RadoLatticeCovering solution
     modules).
@@ -162,7 +162,7 @@ related_formalizations:
 status:
   scope: >-
     Complete sorry-free Lean 4.35.0 formalization of the single Palomar Comparator-checked master
-    theorem RadoDiskCovering.rado_ball_covering_bounds in Challenge.lean (along with all thirty-one
+    theorem RadoBallCovering.rado_ball_covering_bounds in Challenge.lean (along with all thirty-one
     individual supporting theorems across RadoDiskCovering, RadoBallCovering, and
     RadoLatticeCovering) using only standard axioms [propext, Classical.choice, Quot.sound] and
     zero sorry outside Challenge.lean. Proves universal strict non-sharpness
@@ -181,7 +181,7 @@ status:
     - Classical.choice
     - Quot.sound
   main_results:
-    - declaration: "RadoDiskCovering.rado_ball_covering_bounds"
+    - declaration: "RadoBallCovering.rado_ball_covering_bounds"
       file: "RadoLatticeCovering/Main.lean"
       sorry_count: 0
       axioms:
@@ -219,14 +219,14 @@ review:
     No independent human mathematical peer review has been performed; Toru Tanaka supervised the
     workflow as responsible author and maintainer.
 alignment:
-  namespace: RadoDiskCovering
+  namespace: RadoBallCovering
   statements:
     - source: >-
         Universal strict non-sharpness of Blichfeldt's 1949 lattice bound for all d >= 2 and all
         full-rank lattices L, explicit shrunken-lattice covering-ratio records beating the classical
         optimal-lattice bounds in R^2 (A_2, Dall'Ara-Dumitrescu arXiv:2604.17509v3 Open Problem 2),
         R^3 (D_3 FCC), R^4 (D_4), and R^8 (E_8), and classical upper bound f(B^d) <= 1 / 2^d
-      lean: "RadoDiskCovering.rado_ball_covering_bounds"
+      lean: "RadoBallCovering.rado_ball_covering_bounds"
       module: Challenge
       status: proved
       note: >-

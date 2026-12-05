@@ -9,7 +9,7 @@ public import RadoLatticeCovering.D4AndE8
 # End-to-End Assembly of the Palomar Comparator Master Theorem
 
 This module proves the single Palomar Comparator-checked master theorem
-`RadoDiskCovering.rado_ball_covering_bounds` matching `Challenge.lean` verbatim by assembling the
+`RadoBallCovering.rado_ball_covering_bounds` matching `Challenge.lean` verbatim by assembling the
 individual theorems proved in:
 
 - `RadoDiskCovering.MainBound` (`d = 2`, hexagonal `A₂` record `571 / 2500 > π / (8 √3)`),
@@ -25,7 +25,7 @@ set_option autoImplicit false
 
 @[expose] public section
 
-namespace RadoDiskCovering
+namespace RadoBallCovering
 
 open MeasureTheory Set Finset
 
@@ -93,4 +93,4 @@ theorem rado_ball_covering_bounds :
     have : NeZero d := ⟨by omega⟩
     exact RadoBallCovering.radoUnitBallConstant_le_inv_two_pow d
 
-end RadoDiskCovering
+end RadoBallCovering

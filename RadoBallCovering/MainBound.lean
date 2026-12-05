@@ -41,9 +41,9 @@ namespace RadoBallCovering
 
 open MeasureTheory Set Finset Function
 open RadoDiskCovering
-  (unionClosedBalls voronoiCell mem_voronoiCell_iff dist_le_of_mem_voronoiCell
+  (voronoiCell mem_voronoiCell_iff dist_le_of_mem_voronoiCell
     measurableSet_voronoiCell pairwise_disjoint_voronoiCell iUnion_voronoiCell_eq
-    exists_indep_card_add_edges_ge intVec fundCell measurableSet_fundCell
+    exists_indep_card_add_edges_ge fundCell measurableSet_fundCell
     volume_fundCell_le exists_finset_box_covering lintegral_lattice_count_eq_volume)
 
 /-! ## Lexicographic strict order on `Fin 3 → ℤ` for undirected edge splitting -/

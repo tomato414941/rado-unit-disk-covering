@@ -28,6 +28,7 @@ namespace RadoDiskCovering
 
 open MeasureTheory Set Finset Function
 open scoped Pointwise
+open RadoBallCovering (unionClosedBalls)
 
 /-- Tie-broken Voronoi cell of center `c i` inside the closed unit ball `B̄(c i, 1)`:
 points `p ∈ B̄(c i, 1)` for which `i` is the smallest index minimizing `dist p (c j)`. -/

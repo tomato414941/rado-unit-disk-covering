@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 /-!
-# Shared Challenge Definitions for `RadoDiskCovering`
+# Shared Challenge Definitions for `RadoBallCovering`
 
 Byte-identical copy of the header and core definitions from `Challenge.lean` shared by all solution
 modules.
@@ -14,7 +14,7 @@ set_option autoImplicit false
 
 @[expose] public section
 
-namespace RadoDiskCovering
+namespace RadoBallCovering
 
 open MeasureTheory Set Finset
 
@@ -44,4 +44,4 @@ noncomputable def radoUnitBallConstant (d : ℕ) : ℝ :=
 noncomputable def unitBallVol (d : ℕ) : ℝ :=
   (volume (Metric.closedBall (0 : EuclideanSpace ℝ (Fin d)) 1)).toReal
 
-end RadoDiskCovering
+end RadoBallCovering

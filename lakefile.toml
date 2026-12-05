@@ -1,4 +1,4 @@
-name = "rado_unit_disk_covering"
+name = "rado_unit_ball_covering"
 version = "3.0.0"
 defaultTargets = ["Challenge", "Solution"]
 

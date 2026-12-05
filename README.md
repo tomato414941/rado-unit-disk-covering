@@ -1,6 +1,6 @@
 # Radó's covering problem for congruent unit balls in `ℝ²`, `ℝ³`, `ℝ⁴`, `ℝ⁸`, and general `ℝ^d` (Lean 4)
 
-This repository contains a standalone Lean 4.35.0 formalization of Radó's covering problem for congruent Euclidean unit balls, unified in the single Palomar Comparator-checked master theorem `RadoDiskCovering.rado_ball_covering_bounds` in `Challenge.lean` (with all thirty-one individual theorems preserved in the solution library modules). It proves that Blichfeldt's 1949 lattice lower bound is never sharp for any full-rank lattice in any dimension `d ≥ 2`, establishes explicit shrunken-lattice improvements over the classical optimal-lattice bounds in `ℝ²`, `ℝ³`, `ℝ⁴`, and `ℝ⁸`, and proves the classical upper bound `f(B^d) ≤ 1 / 2^d` for every `d ≥ 1`.
+This repository contains a standalone Lean 4.35.0 formalization of Radó's covering problem for congruent Euclidean unit balls, unified in the single Palomar Comparator-checked master theorem `RadoBallCovering.rado_ball_covering_bounds` in `Challenge.lean` (with all thirty-one individual theorems preserved in the solution library modules). It proves that Blichfeldt's 1949 lattice lower bound is never sharp for any full-rank lattice in any dimension `d ≥ 2`, establishes explicit shrunken-lattice improvements over the classical optimal-lattice bounds in `ℝ²`, `ℝ³`, `ℝ⁴`, and `ℝ⁸`, and proves the classical upper bound `f(B^d) ≤ 1 / 2^d` for every `d ≥ 1`.
 
 ```text
 Universal (∀ d ≥ 2, ∀ lattice L ⊂ ℝ^d with minimal nonzero length ≥ l₁ > 0):
@@ -20,16 +20,16 @@ d = 8 (Viazovska E₈):  π⁴ / 98304   < 126 / 100000 = 0.00126  ≤ f(B⁸) �
 
 For a finite set of centers `X` in `EuclideanSpace ℝ (Fin d)` and a radius `r : ℝ`, `Challenge.lean` defines five core objects directly over Mathlib (`Metric.closedBall`, `MeasureTheory.volume`, `EuclideanSpace ℝ (Fin d)`):
 
-- `RadoDiskCovering.unionClosedBalls X r = ⋃ c ∈ X, Metric.closedBall c r`
-- `RadoDiskCovering.intVec z = (WithLp.equiv 2 (Fin d → ℝ)).symm (fun k => (z k : ℝ))`
-- `RadoDiskCovering.UnitBallCoveringRatio d c`: every finite set `X` of centers in `ℝ^d` has a subset `Y ⊆ X` whose closed unit balls are pairwise disjoint and satisfy
+- `RadoBallCovering.unionClosedBalls X r = ⋃ c ∈ X, Metric.closedBall c r`
+- `RadoBallCovering.intVec z = (WithLp.equiv 2 (Fin d → ℝ)).symm (fun k => (z k : ℝ))`
+- `RadoBallCovering.UnitBallCoveringRatio d c`: every finite set `X` of centers in `ℝ^d` has a subset `Y ⊆ X` whose closed unit balls are pairwise disjoint and satisfy
   ```text
   ENNReal.ofReal c * volume (unionClosedBalls X 1) ≤ volume (unionClosedBalls Y 1)
   ```
-- `RadoDiskCovering.radoUnitBallConstant d = sSup {c : ℝ | UnitBallCoveringRatio d c}`
-- `RadoDiskCovering.unitBallVol d = (volume (Metric.closedBall (0 : EuclideanSpace ℝ (Fin d)) 1)).toReal`
+- `RadoBallCovering.radoUnitBallConstant d = sSup {c : ℝ | UnitBallCoveringRatio d c}`
+- `RadoBallCovering.unitBallVol d = (volume (Metric.closedBall (0 : EuclideanSpace ℝ (Fin d)) 1)).toReal`
 
-The single Palomar Comparator-checked theorem in `Challenge.lean` and `comparator.json` is **`RadoDiskCovering.rado_ball_covering_bounds`** (proved in `RadoLatticeCovering/Main.lean`), which simultaneously establishes:
+The single Palomar Comparator-checked theorem in `Challenge.lean` and `comparator.json` is **`RadoBallCovering.rado_ball_covering_bounds`** (proved in `RadoLatticeCovering/Main.lean`), which simultaneously establishes:
 
 1. **Universal Blichfeldt non-sharpness (`∀ d ≥ 2`, every full-rank lattice `L ⊂ ℝ^d` with minimal nonzero vector length `≥ l₁ > 0`):** there exists `c` with `UnitBallCoveringRatio d c` strictly exceeding `unitBallVol d / (|det L| * (4 / l₁)^d)`, and `unitBallVol d / (|det L| * (4 / l₁)^d) < radoUnitBallConstant d`.
 2. **Explicit 2D record (`A₂`):** `UnitBallCoveringRatio 2 (571 / 2500)` and `Real.pi / (8 * Real.sqrt 3) < 571 / 2500 ≤ radoUnitBallConstant 2`.
@@ -88,10 +88,9 @@ Determining whether `f(B²) = 1 / 4`, whether `f(B³) < 1 / 8`, whether `f(B⁴)
 
 ## Repository layout
 
-- `Challenge.lean`: compact (`≤ 100` lines) Mathlib-only statement module defining the five shared core predicates/constants and stating the single Palomar Comparator-checked master theorem `RadoDiskCovering.rado_ball_covering_bounds` with `sorry`.
+- `Challenge.lean`: compact (`≤ 100` lines) Mathlib-only statement module defining the five shared core predicates/constants and stating the single Palomar Comparator-checked master theorem `RadoBallCovering.rado_ball_covering_bounds` with `sorry`.
 - `Solution.lean`: root solution module re-exporting `RadoDiskCovering`, `RadoBallCovering`, and `RadoLatticeCovering` with complete, sorry-free proofs using only standard Lean axioms (`propext`, `Quot.sound`, `Classical.choice`).
 - `RadoDiskCovering.lean` and `RadoDiskCovering/`:
-  - `ChallengeDefs.lean`: byte-identical copy of the header and core definitions (`unionClosedBalls`, `intVec`, `UnitBallCoveringRatio`, `radoUnitBallConstant`, `unitBallVol`) matching `Challenge.lean`.
   - `Defs.lean`: planar specializations (`unionOpenBalls`, `UnitDiskCoveringRatio`, `radoUnitDiskConstant`), disjointness, planar disk area, `f(B²) ≤ 1 / 4`, scaling, and open-disk corollaries.
   - `ConflictGraph.lean`: finite conflict-graph edge-deletion lemma (`exists_indep_card_add_edges_ge`).
   - `VoronoiShell.lean`: general-dimension Voronoi homothety (`volume_unionClosedBalls_homothety`) and outer-shell bound (`volume_outerShell_le`) in `ℝ^d`.
@@ -99,7 +98,8 @@ Determining whether `f(B²) = 1 / 4`, whether `f(B³) < 1 / 8`, whether `f(B⁴)
   - `HexagonalLattice.lean`: rotated shrunken hexagonal lattice, shortest-step separation, collision symmetry, and discrete-angle analytic bounds.
   - `MainBound.lean`: parametric 2D covering bound instantiated at `ℓ₀ = 99 / 25`, `M = 100000`, `K = 1000000`.
 - `RadoBallCovering.lean` and `RadoBallCovering/`:
-  - `Defs.lean`: `RadoBallCovering.UnitBallCoveringRatio`, `RadoBallCovering.radoUnitBallConstant`, `RadoLatticeCovering.unitBallVol`, 3D and 4D ball volumes, general-`d` upper bound `f(B^d) ≤ 1 / 2^d`, scaling, and open-ball corollaries.
+  - `ChallengeDefs.lean`: byte-identical copy of the header and core definitions (`unionClosedBalls`, `intVec`, `UnitBallCoveringRatio`, `radoUnitBallConstant`, `unitBallVol`) matching `Challenge.lean`.
+  - `Defs.lean`: 3D and 4D ball volumes, general-`d` upper bound `f(B^d) ≤ 1 / 2^d`, scaling, and open-ball corollaries (building on `RadoBallCovering.ChallengeDefs`).
   - `QuaternionRotation.lean`: Hamilton quaternion algebra on `ℝ⁴`, left and right unit-quaternion linear isometries, `quatRotMap`, measure-preserving splitting `ℝ⁴ ≃ᵐ ℝ² × ℝ²`, and exact spherical-cap volume `volume_b4_cap_eq`.
   - `FCCLattice.lean`: shrunken FCC lattice `D₃(s)` (`fccEquiv`), covolume `s³ / √2`, 12 kissing vectors (`fccKissing12`), and exact 1D Tonelli + FTC Voronoi-shell penalty bound (`sum_lintegral_voronoi_capPenalty_le`).
   - `MainBound.lean`: parametric exact 3D bound (`unitBallCoveringRatio_3_of_spacing`), instantiation at `s = 35 / 9`, symbolic bound `65267 π / (1500625 √2)`, rational bound `9661 / 100000`, `rado_3d_beats_fcc`, and `radoUnitBallConstant_3_le_eighth`.
@@ -108,8 +108,8 @@ Determining whether `f(B²) = 1 / 4`, whether `f(B³) < 1 / 8`, whether `f(B⁴)
   - `ConeVolume.lean`: volume-preserving splitting `ℝ^{d+1} → ℝ × ℝ^d`, zero-trigonometry cone-volume bound `volume_ball_cone_le`, radial collision bound `orthHaar_collision_le`, and closed-form Voronoi-shell penalty `closedShellPenalty` (`sum_lintegral_voronoi_coneCap_le`).
   - `GeneralBound.lean`: general-`d` lexicographic undirected edge splitting on `ℤ^d`, parametric shrunken-lattice engine `unitBallCoveringRatio_of_shrunkenLattice`, and universal Blichfeldt non-sharpness (`exists_unitBallCoveringRatio_gt_blichfeldt`, `radoUnitBallConstant_gt_blichfeldt`).
   - `D4AndE8.lean`: exact `B³`, `B⁴`, `B⁷`, `B⁸` volumes, lower-triangular structural `D₄` (`24` kissing vectors) and `E₈` (`240` kissing vectors) lattices, and explicit records `413 / 10000` (`4D`) and `126 / 100000` (`8D`).
-  - `Main.lean`: end-to-end assembly proving the single Palomar Comparator-checked master theorem `RadoDiskCovering.rado_ball_covering_bounds`.
-- `comparator.json`: Palomar Comparator configuration for `RadoDiskCovering.rado_ball_covering_bounds`.
+  - `Main.lean`: end-to-end assembly proving the single Palomar Comparator-checked master theorem `RadoBallCovering.rado_ball_covering_bounds`.
+- `comparator.json`: Palomar Comparator configuration for `RadoBallCovering.rado_ball_covering_bounds`.
 - `formalization.yaml`: structured provenance, scope, automation, and review metadata (`version: v0.4`).
 - `PROOF.md`: self-contained mathematical proof of all results with Lean declaration cross-references.
 

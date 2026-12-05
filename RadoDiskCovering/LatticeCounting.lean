@@ -26,6 +26,7 @@ set_option autoImplicit false
 namespace RadoDiskCovering
 
 open MeasureTheory Set Finset Function
+open RadoBallCovering (intVec)
 
 /-- The half-open unit cube `[0, 1)^d` in `EuclideanSpace ℝ (Fin d)`. -/
 def unitCube (d : ℕ) : Set (EuclideanSpace ℝ (Fin d)) :=

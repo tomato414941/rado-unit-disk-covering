@@ -3,12 +3,12 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
-public import RadoDiskCovering.ChallengeDefs
+public import RadoBallCovering.ChallengeDefs
 
 /-!
 # Basic Volume, Disjointness, Upper Bound, and Scaling Lemmas
 
-This module builds on the shared core definitions in `RadoDiskCovering.ChallengeDefs`
+This module builds on the shared core definitions in `RadoBallCovering.ChallengeDefs`
 (`unionClosedBalls`, `intVec`, `UnitBallCoveringRatio`, `radoUnitBallConstant`, `unitBallVol`) to
 define the planar specializations (`unionOpenBalls`, `UnitDiskCoveringRatio`,
 `radoUnitDiskConstant`) and prove basic disjointness and planar Lebesgue-measure lemmas in
@@ -25,6 +25,7 @@ namespace RadoDiskCovering
 
 open MeasureTheory Set Finset
 open scoped Pointwise
+open RadoBallCovering (unionClosedBalls intVec UnitBallCoveringRatio radoUnitBallConstant unitBallVol)
 
 /-- Union of open Euclidean balls of radius `r` centered at `X`. -/
 def unionOpenBalls {d : ℕ} (X : Finset (EuclideanSpace ℝ (Fin d))) (r : ℝ) :

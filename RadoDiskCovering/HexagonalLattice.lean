@@ -37,6 +37,7 @@ set_option autoImplicit false
 namespace RadoDiskCovering
 
 open MeasureTheory Set Finset Function
+open RadoBallCovering (intVec)
 
 /-! ## Planar unit vectors and the rotated hexagonal lattice -/
 

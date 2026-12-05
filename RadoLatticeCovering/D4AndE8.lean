@@ -44,9 +44,8 @@ namespace RadoLatticeCovering
 
 open MeasureTheory Set Finset
 open scoped Matrix BigOperators Nat
-open RadoDiskCovering (intVec)
 open RadoBallCovering
-  (UnitBallCoveringRatio radoUnitBallConstant unitBallCoveringRatio_mono
+  (intVec unitBallVol UnitBallCoveringRatio radoUnitBallConstant unitBallCoveringRatio_mono
     le_radoUnitBallConstant radoUnitBallConstant_le_inv_two_pow
     volume_closedBall_three_one volume_closedBall_four_one)
 

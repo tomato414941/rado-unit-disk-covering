@@ -2,7 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "RadoDiskCovering.rado_ball_covering_bounds"
+    "RadoBallCovering.rado_ball_covering_bounds"
   ],
   "definition_names": [],
   "permitted_axioms": [

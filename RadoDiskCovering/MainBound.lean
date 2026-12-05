@@ -32,6 +32,7 @@ noncomputable section
 namespace RadoDiskCovering
 
 open MeasureTheory Set Finset Function
+open RadoBallCovering (unionClosedBalls intVec)
 
 /-! ## Explicit lattice parameters and shell functions -/
 

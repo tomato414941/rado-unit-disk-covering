@@ -17,7 +17,7 @@ set_option autoImplicit false
 
 @[expose] public section
 
-namespace RadoDiskCovering
+namespace RadoBallCovering
 
 open MeasureTheory Set Finset
 
@@ -86,4 +86,4 @@ theorem rado_ball_covering_bounds :
     (∀ (d : ℕ), 1 ≤ d → radoUnitBallConstant d ≤ 1 / (2 : ℝ) ^ d) := by
   sorry
 
-end RadoDiskCovering
+end RadoBallCovering
